@@ -7,7 +7,9 @@
 
 Modelo e relatório em formato **PBIP** (texto, versionável no GitHub): 16 tabelas, 61 medidas DAX e 5 páginas sobre a DRE de 12 empresas do agro, com um simulador de preço, custo e despesas.
 
-> **Status:** as 4 consultas DAX de conferência batem com o pandas no Power BI Desktop. Faltam a revisão visual final das páginas, os prints e o link publicado.
+> **Status:** as 5 consultas DAX de conferência batem com o pandas no Power BI Desktop. Falta o link publicado.
+
+![Página Resumo](imagens/1_resumo.png)
 
 ## Objetivos
 
@@ -25,13 +27,30 @@ Modelo e relatório em formato **PBIP** (texto, versionável no GitHub): 16 tabe
 | Evolução | Como a margem andou trimestre a trimestre? |
 | Simulador | O que acontece com o lucro se preço, custo ou despesas mudarem? |
 
+## Páginas
+
+**Onde a margem se perdeu:** cada parcela da margem, em pontos percentuais, 12 meses até dez/2025 × até dez/2022.
+
+![Onde a margem se perdeu](imagens/2_onde_a_margem_se_perdeu.png)
+
+**Simulador:** preço, custo e despesas de −30% a +30%, com o caminho do lucro atual ao simulado.
+
+![Simulador](imagens/5_simulador.png)
+
+<details>
+<summary>DRE por empresa e Evolução</summary>
+
+![DRE por empresa](imagens/3_dre_por_empresa.png)
+
+![Evolução](imagens/4_evolucao.png)
+
+</details>
+
 ## Principais resultados
 
 - A margem líquida caiu nas 11 empresas comparáveis (12 meses até dez/2022 contra dez/2025).
 - Cerradinho Bio, SLC e São Martinho suportam queda de preço de 18% a 23% antes do prejuízo operacional.
 - Jalles Machado e Raízen Energia já têm resultado operacional negativo.
-
-![Folga de preço até o resultado operacional zerar](../python/folga_preco.png)
 
 ## Medidas DAX (exemplos)
 
@@ -64,6 +83,7 @@ A lista completa de tabelas, medidas, páginas e conferências está em [MODELO.
 | [`AgroDRE.SemanticModel/`](AgroDRE.SemanticModel/definition/) | Modelo em TMDL: tabelas, medidas e relações |
 | `AgroDRE.Report/` | Páginas e visuais |
 | [`tema/`](tema/) | Tema visual Safra |
+| [`imagens/`](imagens/) | Prints das 5 páginas |
 | [`MODELO.md`](MODELO.md) | Documentação técnica |
 
 ## Fonte dos dados

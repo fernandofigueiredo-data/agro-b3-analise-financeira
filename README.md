@@ -31,8 +31,10 @@ Comparando os 12 meses até dez/2022 com os 12 meses até dez/2025, em 11 empres
 ### 📈 Dashboard em Power BI
 **Ferramentas:** Power BI Desktop (PBIP/TMDL), DAX  
 **Dados:** tabelas tratadas em [`saidas/`](saidas/)  
-**Resultado principal:** 61 medidas e 5 páginas; as 4 consultas de conferência batem com o pandas  
+**Resultado principal:** 61 medidas e 5 páginas; as 5 consultas de conferência batem com o pandas  
 📁 [Ver projeto](projetos/powerbi/README.md)
+
+![Painel: onde a margem se perdeu](projetos/powerbi/imagens/2_onde_a_margem_se_perdeu.png)
 
 ### 🖥️ Apresentação
 10 slides com a pergunta, as respostas e o que fazer com elas: [`agro-dre-cvm.pptx`](apresentacao/agro-dre-cvm.pptx)

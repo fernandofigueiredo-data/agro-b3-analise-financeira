@@ -66,8 +66,8 @@
 - `../python/scripts/gerar_conferencia.py` calcula em pandas os valores esperados de quatro medidas: receita e lucro dos 12 meses, margem EBIT, mediana do segmento e CAGR. O resultado vai para `../../saidas/conferencia.csv`.
 - As medidas de valor justo e da ponte foram conferidas no motor DAX do pbix-mcp, com os dados carregados numa cópia do modelo. Nos 12 meses de 2025, os valores das 12 empresas batem com `../python/scripts/resumo_margens.py`.
 - Os 44 arquivos JSON do relatório (páginas, visuais, filtros) passam nos schemas oficiais da Microsoft, e os 77 campos usados nos visuais existem no modelo. O pbix-mcp abre o projeto e lê as 5 páginas.
-- As medidas de venda de fazenda e do simulador foram conferidas no motor DAX do pbix-mcp, numa cópia com os dados. A margem bruta da operação da BrasilAgro em 2025 (1,9%) bate com `resumo_margens.py`. Na SLC, o cenário de teste (preço −10%, custo +5%, despesas −5%) dá lucro de −R$ 152 mi no DAX e em `gerar_conferencia.py`, e o preço que zera o EBIT (−21,2%) bate com `../../saidas/folga_preco.csv`. A consulta 4 de `conferencia.dax` repete essa conferência no Desktop.\n- **No Power BI Desktop:** as 4 consultas de `conferencia.dax` batem com o pandas.
-- **Não verificado:** a aparência final das páginas depois da reorganização do layout, os controles deslizantes e o gráfico em cascata do Simulador.
+- As medidas de venda de fazenda e do simulador foram conferidas no motor DAX do pbix-mcp, numa cópia com os dados. A margem bruta da operação da BrasilAgro em 2025 (1,9%) bate com `resumo_margens.py`. Na SLC, o cenário de teste (preço −10%, custo +5%, despesas −5%) dá lucro de −R$ 152 mi no DAX e em `gerar_conferencia.py`, e o preço que zera o EBIT (−21,2%) bate com `../../saidas/folga_preco.csv`. A consulta 4 de `conferencia.dax` repete essa conferência no Desktop.\n- **No Power BI Desktop:** as 5 consultas de `conferencia.dax` batem com o pandas (conferido em 01/12/2026).
+- **Não verificado:** os controles deslizantes e o gráfico em cascata do Simulador com valores diferentes de zero.
 
 ## Como o relatório foi montado
 

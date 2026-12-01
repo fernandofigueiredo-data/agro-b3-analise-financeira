@@ -1,11 +1,11 @@
 {
   "name": "23154399c5a54cc5",
   "position": {
-    "x": 24.0,
-    "y": 24.0,
+    "x": 24,
+    "y": 24,
     "z": 0,
-    "width": 816.0,
-    "height": 64.0,
+    "width": 816,
+    "height": 64,
     "tabOrder": 1000
   },
   "visual": {
