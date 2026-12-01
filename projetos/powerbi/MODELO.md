@@ -49,7 +49,7 @@
 
 - **Comparar empresas:** use o item **Últimos 12 meses** do grupo `Período`. Ele soma os 4 trimestres que terminam na data e descarta empresas sem os 4. É isso que permite comparar a São Martinho (ano fiscal até março) com a SLC (até dezembro).
 - **Visão anual:** use as medidas "(ano fiscal)", que leem a DFP. Os 4 trimestres podem não somar o ano quando a empresa refez um trimestre depois (`../../saidas/checagens.csv`).
-- **Variação 3 anos:** só entra empresa com as duas janelas completas, e medidas em % saem em pontos percentuais (multiplicadas por 100, com o sufixo "pp"). A consulta 5 de `conferencia.dax` confere o total.
+- **Variação 3 anos:** só entra empresa com as duas janelas completas, e a margem líquida e as seis parcelas da ponte saem em pontos percentuais (multiplicadas por 100, com o sufixo "pp"). A consulta 5 de `conferencia.dax` confere o total.
 - **Margens:** a variação que faz sentido é **Variação 12 meses**, em pontos percentuais. A "Variação 12 meses %" mede a variação relativa da própria margem.
 - **Simulador:** a variação de preço vale para a receita de vendas, sem valor justo e sem venda de fazenda, e não muda o volume. O imposto sobre a diferença usa 34% fixo, sem prejuízo fiscal acumulado nem incentivos. Nas revendas, preço e custo andam juntos: mexa nos dois.
 - **Total de segmento no CAGR:** o conjunto de empresas pode mudar entre o início e o fim (a Cerradinho, por exemplo, não tem 2021 completo).

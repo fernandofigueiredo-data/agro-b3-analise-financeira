@@ -74,11 +74,23 @@ table Período
 					)
 				VAR atual = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "Últimos 12 meses", KEEPFILTERS ( comparaveis ) )
 				VAR anterior = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "12 meses, 3 anos antes", KEEPFILTERS ( comparaveis ) )
-				VAR emPontos = SEARCH ( "%", SELECTEDMEASUREFORMATSTRING (), 1, 0 ) > 0
+				VAR emPontos =
+					ISSELECTEDMEASURE (
+						[Margem Líquida], [Ponte: Bruta da operação], [Ponte: Valor justo], [Ponte: Venda de fazenda],
+						[Ponte: Despesas], [Ponte: Financeiro], [Ponte: IR]
+					)
 				RETURN
 					IF ( NOT ISBLANK ( atual ) && NOT ISBLANK ( anterior ), IF ( emPontos, ( atual - anterior ) * 100, atual - anterior ) )
 
-			formatStringDefinition = IF ( SEARCH ( "%", SELECTEDMEASUREFORMATSTRING (), 1, 0 ) > 0, "+0.0 ""pp"";-0.0 ""pp"";0.0 ""pp""", SELECTEDMEASUREFORMATSTRING () )
+			formatStringDefinition =
+					IF (
+						ISSELECTEDMEASURE (
+							[Margem Líquida], [Ponte: Bruta da operação], [Ponte: Valor justo], [Ponte: Venda de fazenda],
+							[Ponte: Despesas], [Ponte: Financeiro], [Ponte: IR]
+						),
+						"+0.0 ""pp"";-0.0 ""pp"";0.0 ""pp""",
+						SELECTEDMEASUREFORMATSTRING ()
+					)
 
 	column Visão
 		dataType: string
