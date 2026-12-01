@@ -5,6 +5,8 @@
 ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
 ![Dados](https://img.shields.io/badge/dados-CVM%20%2B%20Banco%20Central-1B3F7A?style=flat)
 
+**[▶ Abrir o painel interativo no Power BI](https://app.powerbi.com/view?r=eyJrIjoiNDJjNzUxMmMtNzc1NC00YWM4LTlhMDctMDgyNTcyOWM1YjlhIiwidCI6IjI2MGZmOWM5LTM4OGYtNDdiYi04NjlhLTc3YTk1N2JmNzA4MiJ9)**
+
 2021 e 2022 foram anos de preço alto para as commodities agrícolas. **Depois do boom, a margem se perdeu no custo, nas despesas ou nos juros?** A pergunta interessa a quem analisa crédito ou faz FP&A e precisa separar o que é ciclo de preço do que é gestão e dívida.
 
 ## A resposta
@@ -32,7 +34,7 @@ Comparando os 12 meses até dez/2022 com os 12 meses até dez/2025, em 11 empres
 **Ferramentas:** Power BI Desktop (PBIP/TMDL), DAX  
 **Dados:** tabelas tratadas em [`saidas/`](saidas/)  
 **Resultado principal:** 61 medidas e 5 páginas; as 5 consultas de conferência batem com o pandas  
-📁 [Ver projeto](projetos/powerbi/README.md)
+📁 [Ver projeto](projetos/powerbi/README.md) | 🌐 [Ver painel online](https://app.powerbi.com/view?r=eyJrIjoiNDJjNzUxMmMtNzc1NC00YWM4LTlhMDctMDgyNTcyOWM1YjlhIiwidCI6IjI2MGZmOWM5LTM4OGYtNDdiYi04NjlhLTc3YTk1N2JmNzA4MiJ9)
 
 ![Painel: onde a margem se perdeu](projetos/powerbi/imagens/2_onde_a_margem_se_perdeu.png)
 

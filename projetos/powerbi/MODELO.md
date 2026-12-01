@@ -68,7 +68,7 @@
 - Os 44 arquivos JSON do relatório (páginas, visuais, filtros) passam nos schemas oficiais da Microsoft, e os 77 campos usados nos visuais existem no modelo. O pbix-mcp abre o projeto e lê as 5 páginas.
 - As medidas de venda de fazenda e do simulador foram conferidas no motor DAX do pbix-mcp, numa cópia com os dados. A margem bruta da operação da BrasilAgro em 2025 (1,9%) bate com `resumo_margens.py`. Na SLC, o cenário de teste (preço −10%, custo +5%, despesas −5%) dá lucro de −R$ 152 mi no DAX e em `gerar_conferencia.py`, e o preço que zera o EBIT (−21,2%) bate com `../../saidas/folga_preco.csv`. A consulta 4 de `conferencia.dax` repete essa conferência no Desktop.
 - **No Power BI Desktop:** as 5 consultas de `conferencia.dax` batem com o pandas (conferido em 01/12/2026).
-- **Não verificado:** os controles deslizantes e o gráfico em cascata do Simulador com valores diferentes de zero.
+- **No link publicado:** com preço −10%, custo +5% e despesas −5%, o lucro simulado da SLC dá −152 e a cascata mostra as quatro etapas.
 
 ## Como o relatório foi montado
 

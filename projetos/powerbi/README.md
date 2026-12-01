@@ -7,7 +7,9 @@
 
 Modelo e relatório em formato **PBIP** (texto, versionável no GitHub): 16 tabelas, 61 medidas DAX e 5 páginas sobre a DRE de 12 empresas do agro, com um simulador de preço, custo e despesas.
 
-> **Status:** as 5 consultas DAX de conferência batem com o pandas no Power BI Desktop. Falta o link publicado.
+🌐 **[Abrir o painel interativo](https://app.powerbi.com/view?r=eyJrIjoiNDJjNzUxMmMtNzc1NC00YWM4LTlhMDctMDgyNTcyOWM1YjlhIiwidCI6IjI2MGZmOWM5LTM4OGYtNDdiYi04NjlhLTc3YTk1N2JmNzA4MiJ9)**
+
+> **Status:** publicado. As 5 consultas DAX de conferência batem com o pandas no Power BI Desktop, e o Simulador foi testado no link (SLC, preço −10%, custo +5%, despesas −5%: lucro de −R$ 152 mi).
 
 ![Página Resumo](imagens/1_resumo.png)
 

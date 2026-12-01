@@ -107,7 +107,7 @@
               }
             },
             "fontSize": 13,
-            "fontFamily": "Segoe UI Semibold",
+            "fontFamily": "Segoe UI Semibold, wf_segoe-ui_semibold, helvetica, arial, sans-serif",
             "alignment": "left"
           }
         ],
@@ -124,7 +124,7 @@
               }
             },
             "fontSize": 9,
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "position": "Top",
             "showTitle": false
           }
@@ -137,7 +137,7 @@
               }
             },
             "fontSize": 9,
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "titleColor": {
               "solid": {
                 "color": "#56605A"
@@ -163,7 +163,7 @@
               }
             },
             "fontSize": 9,
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "titleColor": {
               "solid": {
                 "color": "#56605A"
@@ -182,7 +182,7 @@
               }
             },
             "fontSize": 9,
-            "fontFamily": "Segoe UI"
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif"
           }
         ]
       }
@@ -252,7 +252,7 @@
                 "color": "#56605A"
               }
             },
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "textSize": 10,
             "outline": "None"
           }
@@ -264,7 +264,7 @@
                 "color": "#1F2A22"
               }
             },
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "textSize": 10,
             "background": {
               "solid": {
@@ -298,7 +298,7 @@
               }
             },
             "fontSize": 26,
-            "fontFamily": "Segoe UI Semibold"
+            "fontFamily": "Segoe UI Semibold, wf_segoe-ui_semibold, helvetica, arial, sans-serif"
           }
         ],
         "categoryLabels": [
@@ -310,7 +310,7 @@
               }
             },
             "fontSize": 11,
-            "fontFamily": "Segoe UI"
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif"
           }
         ]
       }
@@ -329,7 +329,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontFamily": "Segoe UI Semibold",
+            "fontFamily": "Segoe UI Semibold, wf_segoe-ui_semibold, helvetica, arial, sans-serif",
             "fontSize": 10,
             "outline": "None",
             "wordWrap": true
@@ -357,7 +357,7 @@
                 "color": "#F3F1EA"
               }
             },
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "fontSize": 10
           }
         ],
@@ -373,7 +373,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontFamily": "Segoe UI Semibold",
+            "fontFamily": "Segoe UI Semibold, wf_segoe-ui_semibold, helvetica, arial, sans-serif",
             "fontSize": 10,
             "outline": "TopOnly"
           }
@@ -406,7 +406,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontFamily": "Segoe UI Semibold",
+            "fontFamily": "Segoe UI Semibold, wf_segoe-ui_semibold, helvetica, arial, sans-serif",
             "fontSize": 10,
             "outline": "None",
             "wordWrap": true
@@ -434,7 +434,7 @@
                 "color": "#F3F1EA"
               }
             },
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "fontSize": 10
           }
         ],
@@ -450,7 +450,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontFamily": "Segoe UI Semibold",
+            "fontFamily": "Segoe UI Semibold, wf_segoe-ui_semibold, helvetica, arial, sans-serif",
             "fontSize": 10,
             "outline": "TopOnly"
           }
@@ -474,7 +474,7 @@
                 "color": "#1F2A22"
               }
             },
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "fontSize": 10,
             "outline": "None"
           }
