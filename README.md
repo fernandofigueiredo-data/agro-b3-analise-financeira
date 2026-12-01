@@ -9,6 +9,16 @@
 
 2021 e 2022 foram anos de preço alto para as commodities agrícolas. **Depois do boom, a margem se perdeu no custo, nas despesas ou nos juros?** A pergunta interessa a quem analisa crédito ou faz FP&A e precisa separar o que é ciclo de preço do que é gestão e dívida.
 
+## In English
+
+Did listed Brazilian agribusiness companies keep their margins after the 2021–2022 commodity boom? Income statements of 12 companies (CVM DFP and ITR filings, 2019–2026) plus IPCA inflation, processed in Python and modeled in Power BI (61 DAX measures, 5 pages, interactive report linked above), with a 10-slide deck.
+
+Comparing the 12 months to Dec/2022 with the 12 months to Dec/2025 across 11 companies:
+
+- **Net margin fell in all 11** (smallest drops: Nutriplant −1.6 pp, Três Tentos −3.4 pp), and operating expenses weighed more in all 11.
+- **Gross margin fell in 8**, pointing to costs or selling prices, and **the financial result worsened in 8**.
+- Q4 is derived as annual filing minus the 9-month filing, fiscal years are aligned to calendar windows, and a sign error in the source data is corrected. The analysis describes what changed; it does not prove causes.
+
 ## A resposta
 
 Comparando os 12 meses até dez/2022 com os 12 meses até dez/2025, em 11 empresas:
