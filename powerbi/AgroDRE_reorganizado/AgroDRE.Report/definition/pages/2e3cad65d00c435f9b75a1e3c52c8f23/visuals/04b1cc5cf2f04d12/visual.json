@@ -1,0 +1,49 @@
+{
+  "name": "04b1cc5cf2f04d12",
+  "position": {
+    "x": 24.0,
+    "y": 24.0,
+    "z": 0,
+    "width": 816.0,
+    "height": 64.0,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "DRE por empresa, como publicada na DFP",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontWeight": "bold",
+                      "color": "#1F2A22"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ano fiscal de cada empresa: usinas fecham em março, BrasilAgro em junho, as demais em dezembro. Valores em R$ milhões.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#56605A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json"
+}

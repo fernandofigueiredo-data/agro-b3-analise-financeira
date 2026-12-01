@@ -1,0 +1,22 @@
+/// Seletor de valores nominais ou corrigidos pelo IPCA. Não se liga a nenhuma tabela;
+/// a medida Valor lê a escolha.
+table Moeda
+	lineageTag: d0c1073a-7875-41b4-a96b-cb02e140d2e9
+
+	column Moeda
+		lineageTag: 31f98095-c2cc-4e8f-b5f9-4e895fb749a5
+		summarizeBy: none
+		sourceColumn: [Moeda]
+		sortByColumn: Ordem
+
+	column Ordem
+		isHidden
+		formatString: 0
+		lineageTag: ff441176-28a4-4c8c-95ae-10be4e2cf8db
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+	partition Moeda = calculated
+		mode: import
+		source = DATATABLE ( "Moeda", STRING, "Ordem", INTEGER, { { "Nominal", 1 }, { "Real (IPCA)", 2 } } )
+

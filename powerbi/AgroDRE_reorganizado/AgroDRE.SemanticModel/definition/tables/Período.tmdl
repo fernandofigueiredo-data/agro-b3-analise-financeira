@@ -1,0 +1,86 @@
+/// Grupo de cálculo de inteligência temporal. Aplica-se a qualquer medida.
+/// "Últimos 12 meses" soma os 4 trimestres que terminam na data de referência e só conta
+/// empresas com os 4 trimestres, para comparar empresas com anos fiscais diferentes.
+/// Para margens, use "Variação 12 meses" (diferença em pontos percentuais), não a variação %.
+table Período
+	lineageTag: fe957b3a-8814-4d07-8874-b86b13b6b37a
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem 'Período selecionado' = SELECTEDMEASURE ()
+
+		calculationItem 'Últimos 12 meses' =
+				VAR ultimaData = CALCULATE ( MAX ( 'DRE Trimestral'[Fim] ), REMOVEFILTERS () )
+				VAR fim = MIN ( MAX ( 'Calendário'[Data] ), ultimaData )
+				VAR janela = DATESINPERIOD ( 'Calendário'[Data], fim, -12, MONTH )
+				VAR empresasCompletas =
+					FILTER (
+						VALUES ( Empresa[CNPJ] ),
+						CALCULATE ( DISTINCTCOUNT ( 'DRE Trimestral'[Fim] ), janela, REMOVEFILTERS ( Conta ) ) = 4
+					)
+				RETURN
+					CALCULATE ( SELECTEDMEASURE (), janela, KEEPFILTERS ( empresasCompletas ) )
+
+		calculationItem '12 meses, ano anterior' =
+				VAR ultimaData = CALCULATE ( MAX ( 'DRE Trimestral'[Fim] ), REMOVEFILTERS () )
+				VAR fim = EOMONTH ( MIN ( MAX ( 'Calendário'[Data] ), ultimaData ), -12 )
+				VAR janela = DATESINPERIOD ( 'Calendário'[Data], fim, -12, MONTH )
+				VAR empresasCompletas =
+					FILTER (
+						VALUES ( Empresa[CNPJ] ),
+						CALCULATE ( DISTINCTCOUNT ( 'DRE Trimestral'[Fim] ), janela, REMOVEFILTERS ( Conta ) ) = 4
+					)
+				RETURN
+					CALCULATE ( SELECTEDMEASURE (), janela, KEEPFILTERS ( empresasCompletas ) )
+
+		calculationItem 'Variação 12 meses' =
+				VAR atual = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "Últimos 12 meses" )
+				VAR anterior = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "12 meses, ano anterior" )
+				RETURN
+					IF ( NOT ISBLANK ( atual ) && NOT ISBLANK ( anterior ), atual - anterior )
+
+		calculationItem 'Variação 12 meses %' =
+				VAR atual = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "Últimos 12 meses" )
+				VAR anterior = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "12 meses, ano anterior" )
+				RETURN
+					IF ( NOT ISBLANK ( atual ) && NOT ISBLANK ( anterior ), DIVIDE ( atual - anterior, ABS ( anterior ) ) )
+
+			formatStringDefinition = "+0.0%;-0.0%;0.0%"
+
+		/// Mesma regra de "Últimos 12 meses", mas para os 12 meses que terminam 3 anos antes.
+		/// Com dez/2025 selecionado, compara com os 12 meses até dez/2022, o pico depois do boom.
+		calculationItem '12 meses, 3 anos antes' =
+				VAR ultimaData = CALCULATE ( MAX ( 'DRE Trimestral'[Fim] ), REMOVEFILTERS () )
+				VAR fim = EOMONTH ( MIN ( MAX ( 'Calendário'[Data] ), ultimaData ), -36 )
+				VAR janela = DATESINPERIOD ( 'Calendário'[Data], fim, -12, MONTH )
+				VAR empresasCompletas =
+					FILTER (
+						VALUES ( Empresa[CNPJ] ),
+						CALCULATE ( DISTINCTCOUNT ( 'DRE Trimestral'[Fim] ), janela, REMOVEFILTERS ( Conta ) ) = 4
+					)
+				RETURN
+					CALCULATE ( SELECTEDMEASURE (), janela, KEEPFILTERS ( empresasCompletas ) )
+
+		/// Diferença entre os últimos 12 meses e os 12 meses de 3 anos antes. Para margens, em pontos percentuais.
+		calculationItem 'Variação 3 anos' =
+				VAR atual = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "Últimos 12 meses" )
+				VAR anterior = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "12 meses, 3 anos antes" )
+				RETURN
+					IF ( NOT ISBLANK ( atual ) && NOT ISBLANK ( anterior ), atual - anterior )
+
+	column Visão
+		dataType: string
+		lineageTag: 8d8da999-ff6e-46ee-a62e-1e4617e7658f
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordem
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1bacce1-7c29-44a0-96bf-b8f3e93943a0
+		summarizeBy: none
+		sourceColumn: Ordinal
+

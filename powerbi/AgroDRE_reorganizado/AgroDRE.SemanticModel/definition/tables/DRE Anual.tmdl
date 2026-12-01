@@ -1,0 +1,67 @@
+/// DRE consolidada por ano fiscal, como publicada na DFP (contas fixas da CVM).
+/// Use para a visão anual: quando a empresa refaz um trimestre, os 4 trimestres podem não somar o ano.
+table 'DRE Anual'
+	lineageTag: e40d34c5-7b19-4160-8ac3-9511b96e01e5
+
+	column cnpj
+		dataType: string
+		isHidden
+		lineageTag: 536ec3c9-c56a-43d5-a8a0-121a0f20fd1f
+		summarizeBy: none
+		sourceColumn: cnpj
+
+	column cd_conta
+		dataType: string
+		isHidden
+		lineageTag: cbf1fbba-e2ce-4b07-99d6-2aba88a1155d
+		summarizeBy: none
+		sourceColumn: cd_conta
+
+	column Demonstração
+		dataType: string
+		lineageTag: 9ad61855-83d5-418c-b9e7-dbbfa8955e4d
+		summarizeBy: none
+		sourceColumn: demonstracao
+
+	column Início
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7071a8f0-33e8-4fb9-91da-2ae152f44102
+		summarizeBy: none
+		sourceColumn: dt_ini
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: aa74d32d-0212-49f9-81d8-3ef3d010d9b9
+		summarizeBy: none
+		sourceColumn: dt_fim
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Valor (R$)'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: d231cd30-f07d-4ed8-b2d5-35449791b816
+		summarizeBy: none
+		sourceColumn: valor
+
+	column 'Ano fiscal'
+		dataType: string
+		lineageTag: cb9afeff-c6d1-425b-bfe4-6dcfc72a8f88
+		summarizeBy: none
+		sourceColumn: ano_fiscal
+
+	partition 'DRE Anual' = m
+		mode: import
+		source =
+				let
+					Fonte = Parquet.Document(File.Contents(PastaSaidas & "f_dre_anual.parquet")),
+					Colunas = Table.SelectColumns(Fonte, {"cnpj", "cd_conta", "demonstracao", "dt_ini", "dt_fim", "valor", "ano_fiscal"}),
+					Tipos = Table.TransformColumnTypes(Colunas, {{"dt_ini", type date}, {"dt_fim", type date}, {"valor", type number}})
+				in
+					Tipos
+

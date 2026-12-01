@@ -1,0 +1,15 @@
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        Empresa[Empresa],
+        "Margem Bruta da Operação", [Margem Bruta da Operação],
+        "Preço que zera o EBIT", CALCULATE ( [Preço que zera o EBIT], REMOVEFILTERS ( 'Variação do custo' ), REMOVEFILTERS ( 'Variação das despesas' ) ),
+        "Lucro simulado no cenário", [Lucro Líquido simulado]
+    ),
+    'Período'[Visão] = "Últimos 12 meses",
+    'Calendário'[Data] = DATE ( 2025, 12, 31 ),
+    'Variação de preço'[Variação de preço] = -10,
+    'Variação do custo'[Variação do custo] = 5,
+    'Variação das despesas'[Variação das despesas] = -5
+)
+ORDER BY Empresa[Empresa]

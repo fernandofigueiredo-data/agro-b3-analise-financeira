@@ -1,0 +1,40 @@
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e01
+	fromColumn: 'DRE Trimestral'.cnpj
+	toColumn: Empresa.CNPJ
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e02
+	fromColumn: 'DRE Trimestral'.cd_conta
+	toColumn: Conta.Código
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e03
+	fromColumn: 'DRE Trimestral'.Fim
+	toColumn: Calendário.Data
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e04
+	fromColumn: 'DRE Anual'.cnpj
+	toColumn: Empresa.CNPJ
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e05
+	fromColumn: 'DRE Anual'.cd_conta
+	toColumn: Conta.Código
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e06
+	fromColumn: 'DRE Anual'.Fim
+	toColumn: Calendário.Data
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e07
+	fromColumn: 'Valor Justo'.cnpj
+	toColumn: Empresa.CNPJ
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e08
+	fromColumn: 'Valor Justo'.Fim
+	toColumn: Calendário.Data
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e09
+	fromColumn: 'Venda de Fazenda'.cnpj
+	toColumn: Empresa.CNPJ
+
+relationship 6f1d3a52-0b7e-4c1a-9d2e-1a2b3c4d5e0a
+	fromColumn: 'Venda de Fazenda'.Fim
+	toColumn: Calendário.Data
+

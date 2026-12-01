@@ -1,0 +1,20 @@
+/// Parâmetro do simulador: variação do custo de produção (sem o valor justo que entra no custo), em %.
+/// Valores inteiros de −30 a +30; a medida 'Cenário: custo' divide por 100.
+table 'Variação do custo'
+	lineageTag: a5584c3b-8b57-4632-bc6a-6f19baa45442
+
+	column 'Variação do custo'
+		formatString: +0"%";-0"%";0"%"
+		lineageTag: 4b411ce0-5b67-44d4-a346-05b3740470b3
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Variação do custo' = calculated
+		mode: import
+		source = GENERATESERIES ( -30, 30, 1 )
+

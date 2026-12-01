@@ -1,0 +1,18 @@
+checagem,cnpj,empresa,periodo,detalhe
+9 meses do ITR corrigido pelo ITR seguinte,07.628.528/0001-59,BrasilAgro,2022-03-31,"conta 3.08: R$ 126,403,000 → R$ -126,403,000"
+9 meses do ITR corrigido pelo ITR seguinte,07.628.528/0001-59,BrasilAgro,2022-03-31,"conta 3.09: R$ 741,795,000 → R$ 488,989,000"
+9 meses do ITR corrigido pelo ITR seguinte,07.628.528/0001-59,BrasilAgro,2022-03-31,"conta 3.11: R$ 741,795,000 → R$ 488,989,000"
+9 meses do ITR corrigido pelo ITR seguinte,07.628.528/0001-59,BrasilAgro,2022-03-31,"conta 3.11.02: R$ 488,989,000 → R$ 0"
+9 meses do ITR corrigido pelo ITR seguinte,51.128.999/0001-90,Nutriplant,2024-09-30,"conta 3.11.01: R$ 0 → R$ 5,647,000"
+Q1+Q2+Q3 ≠ acumulado 9 meses (receita),02.635.522/0001-95,Jalles Machado,2020-12-31,"3 trimestres, diferença R$ 910,000"
+Q4 não derivado: falta o ITR de 9 meses,02.635.522/0001-95,Jalles Machado,2020-03-31,
+Q4 não derivado: falta o ITR de 9 meses,94.813.102/0001-70,Três Tentos,2020-12-31,
+Q4 não derivado: falta o ITR de 9 meses,08.322.396/0001-03,Cerradinho Bio,2021-03-31,
+Início do ano fiscal diferente entre DFP e ITR,02.635.522/0001-95,Jalles Machado,2021-03-31,DFP 2020-03-31 × ITR 2020-04-01
+4 trimestres ≠ anual (trimestre refeito depois),08.322.396/0001-03,Cerradinho Bio,2022/23,"conta 3.11: diferença R$ 10,136,000"
+4 trimestres ≠ anual (trimestre refeito depois),10.807.374/0001-77,Boa Safra,2022,"conta 3.05: diferença R$ 2,835,000"
+4 trimestres ≠ anual (trimestre refeito depois),10.807.374/0001-77,Boa Safra,2022,"conta 3.11: diferença R$ 6,456,000"
+4 trimestres ≠ anual (trimestre refeito depois),10.807.374/0001-77,Boa Safra,2025,"conta 3.11: diferença R$ -3,177,000"
+4 trimestres ≠ anual (trimestre refeito depois),21.240.146/0001-84,AgroGalaxy,2023,"conta 3.11: diferença R$ 137,510,000"
+4 trimestres ≠ anual (trimestre refeito depois),45.365.558/0001-09,Vittia,2022,"conta 3.11: diferença R$ 22,109,000"
+4 trimestres ≠ anual (trimestre refeito depois),51.128.999/0001-90,Nutriplant,2025,"conta 3.11: diferença R$ 1,432,000"

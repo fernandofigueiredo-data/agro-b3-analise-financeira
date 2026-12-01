@@ -1,0 +1,43 @@
+# ─── Dados brutos (≈300 MB) ──────────────────────────────────────
+# Não vão para o GitHub. O script baixa tudo de novo: uv run scripts/pipeline_cvm.py
+dados/
+
+# ─── Saídas ──────────────────────────────────────────────────────
+# As tabelas tratadas ficam no repositório (≈1 MB): o Power BI lê daqui.
+saidas/validacao/
+
+# ─── Arquivos de trabalho (ficam só na máquina) ─────────────────
+contexto.md
+powerbi/Lab_1.pbix
+
+# ─── Dados sensíveis ─────────────────────────────────────────────
+.env
+*.env
+
+# ─── Python e Jupyter ────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.ruff_cache/
+.jupyter/
+.jupyter_ystore.db
+
+# ─── Plugin analise-dados (ambiente local) ───────────────────────
+.runtime/
+.claude/
+estilos/
+
+# ─── Power BI (cache local, também em powerbi/.gitignore) ────────
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# ─── Sistema operacional ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+~$*
+
+# ─── Versão antiga do painel (vale a AgroDRE_reorganizado) ─────
+/powerbi/AgroDRE.Report/
+/powerbi/AgroDRE.SemanticModel/
+/powerbi/AgroDRE.pbip

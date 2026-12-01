@@ -1,0 +1,484 @@
+/// Tabela só de medidas. A coluna existe porque toda tabela precisa de uma.
+table Medidas
+	lineageTag: e347d2a2-3003-466c-b101-9a822b98d61b
+
+	/// Soma dos valores trimestrais da DRE, em R$ milhões (a escala fica aqui, e não no formato:
+	/// o ",," do formato não escala em tabelas com a cultura pt-BR).
+	/// Com Moeda = "Real (IPCA)", corrige cada trimestre pelo IPCA até o último mês disponível.
+	measure Valor =
+			VAR nominal = SUM ( 'DRE Trimestral'[Valor (R$)] ) / 1e6
+			RETURN
+				IF (
+					SELECTEDVALUE ( Moeda[Moeda], "Nominal" ) = "Nominal",
+					nominal,
+					VAR indiceFinal = MAXX ( TOPN ( 1, ALL ( IPCA ), IPCA[Mês], DESC ), IPCA[Índice] )
+					RETURN
+						SUMX (
+							'DRE Trimestral',
+							'DRE Trimestral'[Valor (R$)] / 1e6 * DIVIDE ( indiceFinal, RELATED ( 'Calendário'[Índice IPCA] ) )
+						)
+				)
+		formatString: #,##0
+		displayFolder: Base
+		lineageTag: 88f806ef-56da-49e9-84da-66a12875f8c2
+
+	/// Valor do ano fiscal como a empresa publicou na DFP. Use para a visão anual.
+	measure 'Valor Anual (DFP)' = SUM ( 'DRE Anual'[Valor (R$)] ) / 1e6
+		formatString: #,##0
+		displayFolder: Base
+		lineageTag: 6503ac47-9fa1-4067-b23c-d022c21a2900
+
+	/// Último trimestre com dado no modelo, limitado ao período filtrado.
+	measure 'Data de referência' = MIN ( MAX ( 'Calendário'[Data] ), CALCULATE ( MAX ( 'DRE Trimestral'[Fim] ), REMOVEFILTERS () ) )
+		formatString: dd/mm/yyyy
+		displayFolder: Base
+		lineageTag: 5877c7c8-5972-4b72-897d-335e60779a95
+
+	/// Empresas com pelo menos um trimestre no contexto. Com o item "Últimos 12 meses", conta só as que têm os 4 trimestres.
+	measure 'Empresas com dados' = CALCULATE ( DISTINCTCOUNT ( 'DRE Trimestral'[cnpj] ), REMOVEFILTERS ( Conta ) )
+		formatString: 0
+		displayFolder: Base
+		lineageTag: 10e59a4b-f955-4db7-9c34-676a8f016675
+
+	/// Valor para a matriz da DRE, com a hierarquia Conta[DRE] (Grupo → Linha) nas linhas.
+	/// Mostra o grupo pelo valor da conta de nível 1 e cada linha pela conta de nível 2, sem somar duas vezes.
+	measure 'Valor DRE' =
+			VAR nivel = IF ( ISINSCOPE ( Conta[Linha] ), 2, 1 )
+			RETURN
+				IF ( ISINSCOPE ( Conta[Grupo] ), CALCULATE ( [Valor], KEEPFILTERS ( Conta[Nível] = nivel ) ) )
+		formatString: #,##0
+		displayFolder: DRE
+		lineageTag: 8d9ac2d7-6a32-4263-9111-b475f07c1077
+
+	/// Análise vertical: cada linha da DRE como percentual da receita líquida.
+	measure 'AV %' = DIVIDE ( [Valor DRE], [Receita] )
+		formatString: 0.0%
+		displayFolder: DRE
+		lineageTag: 3a7597fd-2036-4dbd-b71a-03ecbbe6ef9f
+
+	/// Igual a "Valor DRE", mas com os valores anuais da DFP (ano fiscal de cada empresa).
+	measure 'Valor DRE (ano fiscal)' =
+			VAR nivel = IF ( ISINSCOPE ( Conta[Linha] ), 2, 1 )
+			RETURN
+				IF ( ISINSCOPE ( Conta[Grupo] ), CALCULATE ( [Valor Anual (DFP)], KEEPFILTERS ( Conta[Nível] = nivel ) ) )
+		formatString: #,##0
+		displayFolder: DRE
+		lineageTag: 430a3362-5c4d-4078-896d-d136a7882b5c
+
+	measure 'Receita (ano fiscal)' = CALCULATE ( [Valor Anual (DFP)], REMOVEFILTERS ( Conta ), Conta[Código] = "3.01" )
+		formatString: #,##0
+		displayFolder: DRE
+		lineageTag: a71543de-dba2-46fe-9ae1-a46075e2acc7
+
+	measure 'AV % (ano fiscal)' = DIVIDE ( [Valor DRE (ano fiscal)], [Receita (ano fiscal)] )
+		formatString: 0.0%
+		displayFolder: DRE
+		lineageTag: 58369319-4908-4235-b08e-d4f6f192b373
+
+	/// Análise horizontal: variação contra o ano fiscal anterior da mesma empresa.
+	/// Só aparece com uma empresa selecionada, porque cada empresa fecha o ano num mês diferente.
+	measure 'AH % (ano fiscal)' =
+			VAR atual = [Valor DRE (ano fiscal)]
+			VAR fim = MAX ( 'DRE Anual'[Fim] )
+			VAR anterior =
+				CALCULATE (
+					[Valor DRE (ano fiscal)],
+					REMOVEFILTERS ( 'DRE Anual'[Ano fiscal] ),
+					REMOVEFILTERS ( 'Calendário' ),
+					'Calendário'[Data] = EDATE ( fim, -12 )
+				)
+			RETURN
+				IF ( HASONEVALUE ( Empresa[CNPJ] ), DIVIDE ( atual - anterior, ABS ( anterior ) ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: DRE
+		lineageTag: aec29f1f-bec0-409d-bc27-0f74f311d8f6
+
+	measure Receita = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.01" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: 910bdab3-c675-4684-887b-b6800cf9b025
+
+	measure Custo = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.02" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: be6ecd28-0b26-4d46-a93a-6a7cd0e3c303
+
+	measure 'Lucro Bruto' = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.03" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: 637389a8-2d53-403f-a7d3-e5f7918384af
+
+	measure 'Despesas Operacionais' = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.04" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: af74dfd2-7af0-4873-b5e3-e7bcb4972bc9
+
+	measure EBIT = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.05" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: d3f7bf5a-cad2-4235-81ce-ac67a0e5404c
+
+	measure 'Resultado Financeiro' = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.06" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: 7d540b66-b0f8-4512-92f6-1925c1b33a8a
+
+	measure 'Lucro antes dos Impostos' = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.07" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: 80344c6e-887c-4a14-b247-a0ff3bd85cd0
+
+	measure 'IR e CSLL' = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.08" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: 674f80af-3a13-4001-a432-c5a66f05510b
+
+	measure 'Lucro Líquido' = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] = "3.11" )
+		formatString: #,##0
+		displayFolder: Linhas da DRE
+		lineageTag: 242c0456-fb9e-467f-b15a-68aaff92581b
+
+	measure 'Margem Bruta' = DIVIDE ( [Lucro Bruto], [Receita] )
+		formatString: 0.0%
+		displayFolder: Margens
+		lineageTag: 20c805b7-aeef-4524-b891-9dbd3c46e650
+
+	measure 'Margem EBIT' = DIVIDE ( [EBIT], [Receita] )
+		formatString: 0.0%
+		displayFolder: Margens
+		lineageTag: 3a913710-01fd-4fe5-9165-df0da66b6288
+
+	measure 'Margem Líquida' = DIVIDE ( [Lucro Líquido], [Receita] )
+		formatString: 0.0%
+		displayFolder: Margens
+		lineageTag: 64456def-9f6d-4152-8483-95d67b0c3719
+
+	/// Custo como percentual da receita (o custo vem negativo na DRE; aqui aparece positivo).
+	measure 'Custo / Receita' = DIVIDE ( - [Custo], [Receita] )
+		formatString: 0.0%
+		displayFolder: Margens
+		lineageTag: 4dcea86d-fbe3-481b-a07e-b36b16083031
+
+	/// Despesas operacionais líquidas como percentual da receita.
+	measure 'Despesas / Receita' = DIVIDE ( - [Despesas Operacionais], [Receita] )
+		formatString: 0.0%
+		displayFolder: Margens
+		lineageTag: a68446f8-f242-415a-8045-3f09dad451c1
+
+	/// Crescimento anual composto da receita dos últimos 12 meses, entre o fim do primeiro ano
+	/// filtrado e a data de referência. O período vem do filtro, sem ano fixo no código.
+	/// No total de um segmento, o grupo de empresas pode mudar entre o início e o fim.
+	measure 'CAGR Receita' =
+			VAR ultimaData = CALCULATE ( MAX ( 'DRE Trimestral'[Fim] ), REMOVEFILTERS () )
+			VAR fimFinal = MIN ( MAX ( 'Calendário'[Data] ), ultimaData )
+			VAR fimInicial = EOMONTH ( MIN ( 'Calendário'[Data] ), 11 )
+			VAR anos = DATEDIFF ( fimInicial, fimFinal, MONTH ) / 12
+			VAR inicial =
+				CALCULATE (
+					[Receita],
+					'Período'[Visão] = "Últimos 12 meses",
+					REMOVEFILTERS ( 'Calendário' ),
+					'Calendário'[Data] = fimInicial
+				)
+			VAR final =
+				CALCULATE (
+					[Receita],
+					'Período'[Visão] = "Últimos 12 meses",
+					REMOVEFILTERS ( 'Calendário' ),
+					'Calendário'[Data] = fimFinal
+				)
+			RETURN
+				IF ( anos >= 1 && inicial > 0 && final > 0, ( final / inicial ) ^ ( 1 / anos ) - 1 )
+		formatString: 0.0%
+		displayFolder: Crescimento
+		lineageTag: 351e1d9f-ec95-44bd-8584-88a36e0c2c77
+
+	/// A margem escolhida no parâmetro Indicador (padrão: Margem EBIT).
+	measure 'Indicador selecionado' =
+			SWITCH (
+				SELECTEDVALUE ( Indicador[Indicador Ordem], 1 ),
+				0, [Margem Bruta],
+				1, [Margem EBIT],
+				2, [Margem Líquida]
+			)
+		formatString: 0.0%
+		displayFolder: Comparação
+		lineageTag: 67626308-611f-4c74-a4eb-22c55e4163d9
+
+	/// Mediana do indicador entre as empresas do(s) segmento(s) no contexto.
+	measure 'Mediana do segmento' =
+			VAR segmentos = VALUES ( Empresa[Segmento] )
+			VAR trimestres =
+				CALCULATE ( DISTINCTCOUNT ( 'DRE Trimestral'[Fim] ), REMOVEFILTERS ( Empresa ), REMOVEFILTERS ( Conta ) )
+			VAR empresas =
+				FILTER (
+					CALCULATETABLE ( VALUES ( Empresa[CNPJ] ), REMOVEFILTERS ( Empresa ), TREATAS ( segmentos, Empresa[Segmento] ) ),
+					VAR cnpj = Empresa[CNPJ]
+					RETURN
+						CALCULATE ( DISTINCTCOUNT ( 'DRE Trimestral'[Fim] ), REMOVEFILTERS ( Empresa ), REMOVEFILTERS ( Conta ), Empresa[CNPJ] = cnpj ) = trimestres
+				)
+			RETURN
+				MEDIANX (
+					empresas,
+					VAR cnpj = Empresa[CNPJ]
+					RETURN CALCULATE ( [Indicador selecionado], REMOVEFILTERS ( Empresa ), Empresa[CNPJ] = cnpj )
+				)
+		formatString: 0.0%
+		displayFolder: Comparação
+		lineageTag: b23a2e6f-2e3a-4f8e-ab7a-d612e22a6551
+
+	/// Distância da empresa para a mediana do segmento, em pontos percentuais.
+	measure 'Diferença para a mediana' =
+			IF (
+				NOT ISBLANK ( [Indicador selecionado] ),
+				[Indicador selecionado] - [Mediana do segmento]
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 4902af42-5bb1-4479-90e8-7806b14e62d9
+
+	/// Posição da empresa no indicador entre as empresas visíveis (dentro do segmento, se ele estiver no visual).
+	measure 'Posição no segmento' =
+			VAR valor = [Indicador selecionado]
+			RETURN
+				IF (
+					ISINSCOPE ( Empresa[Empresa] ) && NOT ISBLANK ( valor ),
+					RANKX (
+						FILTER ( ALLSELECTED ( Empresa[Empresa] ), NOT ISBLANK ( [Indicador selecionado] ) ),
+						[Indicador selecionado],
+						valor,
+						DESC,
+						DENSE
+					)
+				)
+		formatString: 0
+		displayFolder: Comparação
+		lineageTag: 52f47f2f-8e3c-4124-a85f-303d5c0a9404
+
+	/// Ganho ou perda com valor justo de ativo biológico, em R$ milhões. Segue o seletor Moeda como [Valor].
+	measure 'Valor Justo' =
+			VAR nominal = SUM ( 'Valor Justo'[Valor (R$)] ) / 1e6
+			RETURN
+				IF (
+					SELECTEDVALUE ( Moeda[Moeda], "Nominal" ) = "Nominal",
+					nominal,
+					VAR indiceFinal = MAXX ( TOPN ( 1, ALL ( IPCA ), IPCA[Mês], DESC ), IPCA[Índice] )
+					RETURN
+						SUMX (
+							'Valor Justo',
+							'Valor Justo'[Valor (R$)] / 1e6 * DIVIDE ( indiceFinal, RELATED ( 'Calendário'[Índice IPCA] ) )
+						)
+				)
+		formatString: #,##0
+		displayFolder: Valor justo
+		lineageTag: 6efd5403-2f60-4f2b-9b00-c610f1cccd1b
+
+	/// Margem bruta sem o ganho ou a perda com valor justo: mostra o resultado de produzir e vender.
+	measure 'Margem Bruta sem Valor Justo' = DIVIDE ( [Lucro Bruto] - [Valor Justo], [Receita] )
+		formatString: 0.0%
+		displayFolder: Valor justo
+		lineageTag: b408d10b-d33a-46c0-9119-401a647195a1
+
+	/// Ganho com venda de fazenda, em R$ milhões (só a BrasilAgro). Segue o seletor Moeda como [Valor].
+	measure 'Venda de Fazenda' =
+			VAR nominal = SUM ( 'Venda de Fazenda'[Valor (R$)] ) / 1e6
+			RETURN
+				IF (
+					SELECTEDVALUE ( Moeda[Moeda], "Nominal" ) = "Nominal",
+					nominal,
+					VAR indiceFinal = MAXX ( TOPN ( 1, ALL ( IPCA ), IPCA[Mês], DESC ), IPCA[Índice] )
+					RETURN
+						SUMX (
+							'Venda de Fazenda',
+							'Venda de Fazenda'[Valor (R$)] / 1e6 * DIVIDE ( indiceFinal, RELATED ( 'Calendário'[Índice IPCA] ) )
+						)
+				)
+		formatString: #,##0
+		displayFolder: Venda de fazenda
+		lineageTag: e7c60bbc-39b8-4250-b426-d577b7f7409e
+
+	/// Margem bruta sem o valor justo e sem o ganho com venda de fazenda: o resultado de produzir e vender.
+	measure 'Margem Bruta da Operação' = DIVIDE ( [Lucro Bruto] - [Valor Justo] - [Venda de Fazenda], [Receita] )
+		formatString: 0.0%
+		displayFolder: Venda de fazenda
+		lineageTag: e6b47a1f-e9e2-424e-ab65-558be096fef6
+
+	/// Ponte da margem: cada parcela em % da receita. Somadas, dão a margem líquida.
+	/// Com o item "Variação 3 anos" do grupo Período, cada parcela mostra quanto mudou em pontos percentuais.
+	measure 'Ponte: Bruta da operação' = [Margem Bruta da Operação]
+		formatString: 0.0%
+		displayFolder: Ponte da margem
+		lineageTag: 0f596ea1-d982-4e30-b317-1d4a97a9fea5
+
+	measure 'Ponte: Valor justo' = DIVIDE ( [Valor Justo], [Receita] )
+		formatString: 0.0%
+		displayFolder: Ponte da margem
+		lineageTag: 0eec7a10-76fc-4f18-9de2-38282d608104
+
+	measure 'Ponte: Venda de fazenda' = DIVIDE ( [Venda de Fazenda], [Receita] )
+		formatString: 0.0%
+		displayFolder: Ponte da margem
+		lineageTag: e788a4ec-882b-4b33-a6f5-2feb0796c9b2
+
+	measure 'Ponte: Despesas' = DIVIDE ( [Despesas Operacionais], [Receita] )
+		formatString: 0.0%
+		displayFolder: Ponte da margem
+		lineageTag: 7c39f08e-d80c-4ccb-b9d3-095a9085d49a
+
+	measure 'Ponte: Financeiro' = DIVIDE ( [Resultado Financeiro], [Receita] )
+		formatString: 0.0%
+		displayFolder: Ponte da margem
+		lineageTag: db0e9d7d-2286-4fb5-bb36-60b10d770e6f
+
+	measure 'Ponte: IR' = DIVIDE ( [IR e CSLL], [Receita] )
+		formatString: 0.0%
+		displayFolder: Ponte da margem
+		lineageTag: 2b49c76a-d84d-46fe-8340-9a71f56b0c78
+
+	/// Variação escolhida no parâmetro, em fração (5% = 0,05). Sem seleção, vale 0.
+	measure 'Cenário: preço' = SELECTEDVALUE ( 'Variação de preço'[Variação de preço], 0 ) / 100
+		formatString: +0%;-0%;0%
+		displayFolder: Simulador\Premissas
+		lineageTag: 24d04a3b-7055-4d34-ba93-f1bcffeb6eb2
+
+	measure 'Cenário: custo' = SELECTEDVALUE ( 'Variação do custo'[Variação do custo], 0 ) / 100
+		formatString: +0%;-0%;0%
+		displayFolder: Simulador\Premissas
+		lineageTag: ce04bb47-c8ee-484a-86cb-a23ad7292817
+
+	measure 'Cenário: despesas' = SELECTEDVALUE ( 'Variação das despesas'[Variação das despesas], 0 ) / 100
+		formatString: +0%;-0%;0%
+		displayFolder: Simulador\Premissas
+		lineageTag: 556b3a2b-a138-45bf-a4db-29dd09e22024
+
+	/// Alíquota nominal de IRPJ e CSLL aplicada à mudança do lucro antes dos impostos.
+	measure 'Alíquota do IR no cenário' = 0.34
+		formatString: 0%
+		displayFolder: Simulador\Premissas
+		lineageTag: 01d9e64f-0b1c-4dd8-83c5-71e07851be66
+
+	/// Receita que vem de vender produto e serviço: tira o valor justo que entra na receita e a venda de fazenda.
+	/// É sobre ela que a variação de preço se aplica.
+	measure 'Receita de vendas' =
+			[Receita]
+				- CALCULATE ( [Valor Justo], 'Valor Justo'[Linha] = "receita" )
+				- [Venda de Fazenda]
+		formatString: #,##0
+		displayFolder: Simulador\Base
+		lineageTag: f5fa9134-f83f-4333-9e14-01883d159dd3
+
+	/// Custo dos produtos vendidos sem o valor justo que entra no custo. Vem negativo, como na DRE.
+	measure 'Custo de produção' = [Custo] - CALCULATE ( [Valor Justo], 'Valor Justo'[Linha] = "custo" )
+		formatString: #,##0
+		displayFolder: Simulador\Base
+		lineageTag: 53f08617-56b2-493b-a30e-978a713f0b5f
+
+	/// Despesas com vendas (3.04.01) e gerais e administrativas (3.04.02). Vêm negativas, como na DRE.
+	measure 'Despesas com vendas e administrativas' = CALCULATE ( [Valor], REMOVEFILTERS ( Conta ), Conta[Código] IN { "3.04.01", "3.04.02" } )
+		formatString: #,##0
+		displayFolder: Simulador\Base
+		lineageTag: 06f16f8e-dab0-43ee-b49a-9506ed08c0b3
+
+	measure 'Efeito do preço' = [Receita de vendas] * [Cenário: preço]
+		formatString: #,##0
+		displayFolder: Simulador\Efeitos
+		lineageTag: cb816523-5911-4647-a62e-75c48695dea7
+
+	/// O custo vem negativo: um custo 10% maior deixa o efeito negativo.
+	measure 'Efeito do custo' = [Custo de produção] * [Cenário: custo]
+		formatString: #,##0
+		displayFolder: Simulador\Efeitos
+		lineageTag: 018c1603-2334-4c7e-96ed-5f7011e2b871
+
+	measure 'Efeito das despesas' = [Despesas com vendas e administrativas] * [Cenário: despesas]
+		formatString: #,##0
+		displayFolder: Simulador\Efeitos
+		lineageTag: 28134634-6b13-47b0-9420-7905687ca3bf
+
+	measure 'Efeito antes dos impostos' = [Efeito do preço] + [Efeito do custo] + [Efeito das despesas]
+		formatString: #,##0
+		displayFolder: Simulador\Efeitos
+		lineageTag: 2e8aa8e2-118a-4e9b-9183-237f403280a6
+
+	/// Imposto sobre a mudança do lucro antes dos impostos. Simplificação: não considera prejuízo fiscal
+	/// acumulado nem incentivos, então o efeito real pode ser menor.
+	measure 'Efeito no IR' = - [Efeito antes dos impostos] * [Alíquota do IR no cenário]
+		formatString: #,##0
+		displayFolder: Simulador\Efeitos
+		lineageTag: 29326f79-8196-46de-8cba-de27a7a72be6
+
+	/// Valor de cada etapa do gráfico em cascata (tabela 'Efeito do cenário').
+	measure 'Efeito no lucro' =
+			SWITCH (
+				SELECTEDVALUE ( 'Efeito do cenário'[Ordem] ),
+				0, [Lucro Líquido],
+				1, [Efeito do preço],
+				2, [Efeito do custo],
+				3, [Efeito das despesas],
+				4, [Efeito no IR]
+			)
+		formatString: #,##0
+		displayFolder: Simulador\Efeitos
+		lineageTag: 61fdb33e-205b-48f2-95a2-cbd7643bd793
+
+	measure 'Receita simulada' = [Receita] + [Efeito do preço]
+		formatString: #,##0
+		displayFolder: Simulador
+		lineageTag: eb343596-57ba-4e57-ba2e-4a20c1ef967d
+
+	measure 'Lucro Bruto simulado' = [Lucro Bruto] + [Efeito do preço] + [Efeito do custo]
+		formatString: #,##0
+		displayFolder: Simulador
+		lineageTag: 35211ea1-dc36-42ab-b191-476199f37d6c
+
+	measure 'EBIT simulado' = [EBIT] + [Efeito antes dos impostos]
+		formatString: #,##0
+		displayFolder: Simulador
+		lineageTag: 08415dd4-6afd-42a9-bc00-3e73a71a86d0
+
+	measure 'Lucro Líquido simulado' = [Lucro Líquido] + [Efeito antes dos impostos] + [Efeito no IR]
+		formatString: #,##0
+		displayFolder: Simulador
+		lineageTag: b0110816-71c2-4d38-bef4-4b23c63ff9b6
+
+	measure 'Margem Bruta simulada' = DIVIDE ( [Lucro Bruto simulado], [Receita simulada] )
+		formatString: 0.0%
+		displayFolder: Simulador
+		lineageTag: e24d8b4d-2f40-42f3-b0aa-75a893f25642
+
+	measure 'Margem EBIT simulada' = DIVIDE ( [EBIT simulado], [Receita simulada] )
+		formatString: 0.0%
+		displayFolder: Simulador
+		lineageTag: 40648a7d-59f5-4818-8ea5-6c86f5e86873
+
+	measure 'Margem Líquida simulada' = DIVIDE ( [Lucro Líquido simulado], [Receita simulada] )
+		formatString: 0.0%
+		displayFolder: Simulador
+		lineageTag: a91f3cb3-01fc-4f83-af9a-1190e6e20aee
+
+	measure 'Variação do lucro líquido' = [Lucro Líquido simulado] - [Lucro Líquido]
+		formatString: +#,##0;-#,##0;0
+		displayFolder: Simulador
+		lineageTag: 9b1ed923-4313-4db9-aaef-afc532cd3d63
+
+	/// Mudança de preço que leva o EBIT a zero, dados os cenários de custo e despesas.
+	/// Negativo: quanto o preço pode cair antes do prejuízo operacional. Positivo: quanto precisaria subir.
+	measure 'Preço que zera o EBIT' =
+			VAR receitaVendas = [Receita de vendas]
+			RETURN
+				IF ( receitaVendas > 0, DIVIDE ( - ( [EBIT] + [Efeito do custo] + [Efeito das despesas] ), receitaVendas ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Simulador
+		lineageTag: 26f89b1b-f515-4dae-9c9b-56fe57711f85
+
+	column Coluna
+		isHidden
+		formatString: 0
+		lineageTag: a760b88b-3564-45cc-9f74-8cc0d1ae3649
+		summarizeBy: none
+		sourceColumn: [Coluna]
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "Coluna", 0 )
+

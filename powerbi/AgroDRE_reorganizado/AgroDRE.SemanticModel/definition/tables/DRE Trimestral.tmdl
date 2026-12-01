@@ -1,0 +1,82 @@
+/// DRE consolidada por trimestre fiscal (contas fixas da CVM). Q1–Q3 vêm do ITR;
+/// o Q4 é a DFP anual menos o acumulado de 9 meses (coluna Origem).
+table 'DRE Trimestral'
+	lineageTag: 80368679-4edc-442c-b044-220968ea220f
+
+	column cnpj
+		dataType: string
+		isHidden
+		lineageTag: 5f3300a9-b050-4dae-84df-159618ca195a
+		summarizeBy: none
+		sourceColumn: cnpj
+
+	column cd_conta
+		dataType: string
+		isHidden
+		lineageTag: 04598d3e-f5b5-4204-86f1-13e00dd3c72b
+		summarizeBy: none
+		sourceColumn: cd_conta
+
+	/// "consolidada" ou, quando a empresa ainda não tinha controladas, "individual".
+	column Demonstração
+		dataType: string
+		lineageTag: 63f70d8d-fbc6-4505-8da2-af11a9820628
+		summarizeBy: none
+		sourceColumn: demonstracao
+
+	column Início
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 551750c1-4b99-41f5-8331-8690a3e0a2e0
+		summarizeBy: none
+		sourceColumn: dt_ini
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9d5c73d2-4004-4826-80a0-1534b411a57a
+		summarizeBy: none
+		sourceColumn: dt_fim
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Valor (R$)'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: 98e80ccb-adb5-4f33-a231-da653e20f898
+		summarizeBy: none
+		sourceColumn: valor
+
+	column Origem
+		dataType: string
+		lineageTag: bfa915ec-d825-4cac-8987-638f6bf6995e
+		summarizeBy: none
+		sourceColumn: origem
+
+	column 'Trimestre fiscal'
+		dataType: int64
+		formatString: 0
+		lineageTag: 62629b4b-1cf2-49e9-bc37-1c5ab6fa5dd6
+		summarizeBy: none
+		sourceColumn: trimestre_fiscal
+
+	/// "2025" para quem fecha em dezembro; "2024/25" (safra) para quem fecha em outro mês.
+	column 'Ano fiscal'
+		dataType: string
+		lineageTag: 31cb009d-cce3-44c7-a4c4-8a4b74fefa20
+		summarizeBy: none
+		sourceColumn: ano_fiscal
+
+	partition 'DRE Trimestral' = m
+		mode: import
+		source =
+				let
+					Fonte = Parquet.Document(File.Contents(PastaSaidas & "f_dre_trimestral.parquet")),
+					Colunas = Table.SelectColumns(Fonte, {"cnpj", "cd_conta", "demonstracao", "dt_ini", "dt_fim", "valor", "origem", "trimestre_fiscal", "ano_fiscal"}),
+					Tipos = Table.TransformColumnTypes(Colunas, {{"dt_ini", type date}, {"dt_fim", type date}, {"valor", type number}, {"trimestre_fiscal", Int64.Type}})
+				in
+					Tipos
+

@@ -1,0 +1,33 @@
+/// Etapas do gráfico em cascata do simulador: do lucro atual ao lucro simulado.
+/// Não se liga a nenhuma tabela; a medida 'Efeito no lucro' lê a etapa.
+table 'Efeito do cenário'
+	lineageTag: 1b8baf82-a2fb-4efc-9468-50b1a10817e9
+
+	column Etapa
+		lineageTag: 01c097b2-82ae-4649-aeb7-8343f6d6d321
+		summarizeBy: none
+		sourceColumn: [Etapa]
+		sortByColumn: Ordem
+
+	column Ordem
+		isHidden
+		formatString: 0
+		lineageTag: bea2ccab-b4b3-47fc-8663-bd687d4366c7
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+	partition 'Efeito do cenário' = calculated
+		mode: import
+		source =
+				DATATABLE (
+					"Etapa", STRING,
+					"Ordem", INTEGER,
+					{
+						{ "Lucro líquido atual", 0 },
+						{ "Preço", 1 },
+						{ "Custo", 2 },
+						{ "Despesas", 3 },
+						{ "IR e CSLL", 4 }
+					}
+				)
+

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2e3cad65d00c435f9b75a1e3c52c8f23",
+  "displayName": "DRE por empresa",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "51a0c0de00000001",
+  "position": {
+    "x": 24.0,
+    "y": 24.0,
+    "z": 1000,
+    "width": 816.0,
+    "height": 64.0,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "E se o preço, o custo ou as despesas mudarem?",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontWeight": "bold",
+                      "color": "#1F2A22"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Últimos 12 meses. O preço vale para a receita de vendas e o custo para o custo de produção; IR de 34% sobre a diferença.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#56605A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

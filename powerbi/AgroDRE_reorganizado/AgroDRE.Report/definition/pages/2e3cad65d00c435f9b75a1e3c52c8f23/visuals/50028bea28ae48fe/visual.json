@@ -1,0 +1,78 @@
+{
+  "name": "50028bea28ae48fe",
+  "position": {
+    "x": 856.0,
+    "y": 416.0,
+    "z": 4000,
+    "width": 400.0,
+    "height": 280.0,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Como ler com cuidado",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "bold",
+                      "color": "#1F2A22"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Valor justo: cana, grãos e gado são reavaliados a preço de mercado. Na BrasilAgro o ganho entra na receita; na Jalles e na Cerradinho, no custo. São Martinho e Raízen não abrem essa linha na CVM.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• BrasilAgro: a receita também inclui o ganho com venda de fazenda. Ele se concentra no 4º trimestre do ano fiscal (abr–jun) e, de 2022/23 a 2024/25, foi maior que o lucro antes dos impostos.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Jalles Machado: R$ 526 mi de outras receitas operacionais em out–dez/2022, contra cerca de R$ 50 mi nos outros trimestres.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• AgroGalaxy está em recuperação judicial e não publicou a DFP de 2025.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json"
+}

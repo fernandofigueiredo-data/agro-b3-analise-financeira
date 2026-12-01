@@ -1,0 +1,42 @@
+/// Parâmetro de campo: troca a margem exibida nos visuais de comparação.
+table Indicador
+	lineageTag: bdf6e5c0-33b7-4468-986d-4006f6858a01
+
+	column Indicador
+		lineageTag: 26f6dae6-d5a5-4474-990d-2989a6f45054
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Indicador Ordem'
+
+		relatedColumnDetails
+			groupByColumn: 'Indicador Campos'
+
+	column 'Indicador Campos'
+		isHidden
+		lineageTag: cb516a57-2b18-4208-8f74-fe15c1bd079a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Indicador Ordem'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Indicador Ordem'
+		isHidden
+		formatString: 0
+		lineageTag: fc9e8d30-fff1-42cd-8cfc-640a9180bc18
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition Indicador = calculated
+		mode: import
+		source =
+				{
+					("Margem bruta", NAMEOF('Medidas'[Margem Bruta]), 0),
+					("Margem EBIT", NAMEOF('Medidas'[Margem EBIT]), 1),
+					("Margem líquida", NAMEOF('Medidas'[Margem Líquida]), 2)
+				}
+

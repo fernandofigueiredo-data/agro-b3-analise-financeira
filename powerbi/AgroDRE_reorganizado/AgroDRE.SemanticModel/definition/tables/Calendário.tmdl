@@ -1,0 +1,66 @@
+/// Calendário civil. Os fatos se ligam pela data de fim do trimestre ou do ano fiscal.
+table Calendário
+	lineageTag: 08fb7ed2-646f-4450-8dd2-b8a39456c43a
+	dataCategory: Time
+
+	column Data
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 57bcb6f7-f2a5-4a2a-ba4e-04093197652b
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		formatString: 0
+		lineageTag: 36c1f60a-d9ac-4eed-8c19-60b0f7ec5c12
+		summarizeBy: none
+		sourceColumn: [Ano]
+
+	column Trimestre
+		lineageTag: 974aea0e-966b-47c5-8723-3877e443e3d4
+		summarizeBy: none
+		sourceColumn: [Trimestre]
+
+	column Ano-Trimestre
+		lineageTag: 48679776-e5a1-453c-a6c0-307040cfdc38
+		summarizeBy: none
+		sourceColumn: [Ano-Trimestre]
+		sortByColumn: 'Ordem Ano-Trimestre'
+
+	column 'Ordem Ano-Trimestre'
+		isHidden
+		formatString: 0
+		lineageTag: ea709c36-6113-4cfe-a419-2c6478119e86
+		summarizeBy: none
+		sourceColumn: [Ordem Ano-Trimestre]
+
+	column 'Fim do trimestre'
+		formatString: dd/mm/yyyy
+		lineageTag: e6460c6a-35c3-40f6-bdee-b661883b7235
+		summarizeBy: none
+		sourceColumn: [Fim do trimestre]
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Índice do IPCA (base 100 em jan/2019) do mês da data. Usado para corrigir valores pela inflação.
+	column 'Índice IPCA'
+		isHidden
+		lineageTag: 4e22b93d-e622-4044-99d6-94fcb2afbfab
+		summarizeBy: none
+		sourceColumn: [Índice IPCA]
+
+	partition Calendário = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+					CALENDAR ( DATE ( 2019, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+					"Ano", YEAR ( [Date] ),
+					"Trimestre", "T" & QUARTER ( [Date] ),
+					"Ano-Trimestre", YEAR ( [Date] ) & " T" & QUARTER ( [Date] ),
+					"Ordem Ano-Trimestre", YEAR ( [Date] ) * 10 + QUARTER ( [Date] ),
+					"Fim do trimestre", EOMONTH ( [Date], MOD ( 3 - MONTH ( [Date] ), 3 ) ),
+					"Índice IPCA", LOOKUPVALUE ( IPCA[Índice], IPCA[Mês], DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ) )
+				)
+

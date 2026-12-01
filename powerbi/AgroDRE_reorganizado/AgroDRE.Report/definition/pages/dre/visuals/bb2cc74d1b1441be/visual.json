@@ -1,0 +1,38 @@
+{
+  "name": "bb2cc74d1b1441be",
+  "position": {
+    "x": 960.0,
+    "y": 104.0,
+    "z": 6000,
+    "width": 296.0,
+    "height": 96.0,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Margem Líquida"
+                }
+              },
+              "queryRef": "Medidas.Margem Líquida",
+              "displayName": "Margem líquida"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json"
+}

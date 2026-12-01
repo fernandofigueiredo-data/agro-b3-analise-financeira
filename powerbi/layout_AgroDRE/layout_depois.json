@@ -1,0 +1,593 @@
+{
+  "arquivo": "/private/tmp/claude-501/-Users-fernandofigueiredo-Documents-an-lise-de-dados-projetos-github-agro-dre-cvm/9d1e3e43-0ab0-48e9-9519-1fd2d13046ab/scratchpad/AgroDRE_reorganizado.pbix",
+  "formato": "PBIR",
+  "pages": [
+    {
+      "name": "Resumo",
+      "internal_name": "dre",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "9df8c13c96c64c9f",
+          "type": "slicer",
+          "x": 1064.0,
+          "y": 24.0,
+          "width": 192.0,
+          "height": 64.0,
+          "z": 2000,
+          "fields": [
+            "Empresa.Segmento"
+          ],
+          "slicer_mode": "Dropdown",
+          "field": "Empresa.Segmento",
+          "role": "filtro"
+        },
+        {
+          "id": "8ae5d085c1604854",
+          "type": "card",
+          "x": 24.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 9000,
+          "fields": [
+            "Medidas.Receita"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "42db3d62100a4f8f",
+          "type": "clusteredBarChart",
+          "x": 24.0,
+          "y": 216.0,
+          "width": 504.0,
+          "height": 480.0,
+          "z": 7000,
+          "title": "Margem líquida por empresa",
+          "fields": [
+            "Empresa.Empresa",
+            "Medidas.Margem Líquida"
+          ],
+          "role": "comparacao",
+          "principal": true
+        },
+        {
+          "id": "16aeaec47b8f494f",
+          "type": "card",
+          "x": 648.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 10000,
+          "fields": [
+            "Medidas.Margem EBIT"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "bb2cc74d1b1441be",
+          "type": "card",
+          "x": 960.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 6000,
+          "fields": [
+            "Medidas.Margem Líquida"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "335dd8cbfeca47ee",
+          "type": "card",
+          "x": 336.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 4000,
+          "fields": [
+            "Medidas.Margem Bruta da Operação"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "3679d4011761430a",
+          "type": "slicer",
+          "x": 856.0,
+          "y": 24.0,
+          "width": 192.0,
+          "height": 64.0,
+          "z": 1000,
+          "fields": [
+            "Calendário.Ano-Trimestre"
+          ],
+          "slicer_mode": "Dropdown",
+          "field": "Calendário.Ano-Trimestre",
+          "role": "filtro"
+        },
+        {
+          "id": "c2ff9df4663245bb",
+          "type": "tableEx",
+          "x": 544.0,
+          "y": 216.0,
+          "width": 712.0,
+          "height": 480.0,
+          "z": 8000,
+          "title": "Margens dos últimos 12 meses, por empresa",
+          "fields": [
+            "Empresa.Empresa",
+            "Empresa.Segmento",
+            "Medidas.Receita",
+            "Medidas.Margem Bruta da Operação",
+            "Medidas.Ponte: Valor justo",
+            "Medidas.Margem EBIT",
+            "Medidas.Margem Líquida"
+          ],
+          "role": "detalhe"
+        },
+        {
+          "id": "23154399c5a54cc5",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 24.0,
+          "width": 816.0,
+          "height": 64.0,
+          "z": 0,
+          "role": "identidade"
+        }
+      ]
+    },
+    {
+      "name": "Onde a margem se perdeu",
+      "internal_name": "1c9d87f4cdba46e488e95ec6c4f695b3",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "0d149f88e13441c3",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 24.0,
+          "width": 816.0,
+          "height": 64.0,
+          "z": 0,
+          "role": "identidade"
+        },
+        {
+          "id": "3813011952b14356",
+          "type": "tableEx",
+          "x": 648.0,
+          "y": 104.0,
+          "width": 608.0,
+          "height": 592.0,
+          "z": 4000,
+          "title": "Margem líquida e parcelas: variação em pontos percentuais",
+          "fields": [
+            "Empresa.Empresa",
+            "Medidas.Margem Líquida",
+            "Medidas.Ponte: Bruta da operação",
+            "Medidas.Ponte: Valor justo",
+            "Medidas.Ponte: Venda de fazenda",
+            "Medidas.Ponte: Despesas",
+            "Medidas.Ponte: Financeiro",
+            "Medidas.Ponte: IR"
+          ],
+          "role": "detalhe"
+        },
+        {
+          "id": "5d7284aac9ac4be4",
+          "type": "barChart",
+          "x": 24.0,
+          "y": 104.0,
+          "width": 608.0,
+          "height": 592.0,
+          "z": 3000,
+          "title": "Variação de cada parcela da margem (pp da receita)",
+          "fields": [
+            "Empresa.Empresa",
+            "Medidas.Margem Líquida",
+            "Medidas.Ponte: Bruta da operação",
+            "Medidas.Ponte: Valor justo",
+            "Medidas.Ponte: Venda de fazenda",
+            "Medidas.Ponte: Despesas",
+            "Medidas.Ponte: Financeiro",
+            "Medidas.Ponte: IR"
+          ],
+          "role": "comparacao",
+          "principal": true
+        },
+        {
+          "id": "9919a6132e9e47ea",
+          "type": "slicer",
+          "x": 1064.0,
+          "y": 24.0,
+          "width": 192.0,
+          "height": 64.0,
+          "z": 2000,
+          "fields": [
+            "Empresa.Segmento"
+          ],
+          "slicer_mode": "Dropdown",
+          "field": "Empresa.Segmento",
+          "role": "filtro"
+        },
+        {
+          "id": "b2e9d30fb6ea476c",
+          "type": "slicer",
+          "x": 856.0,
+          "y": 24.0,
+          "width": 192.0,
+          "height": 64.0,
+          "z": 1000,
+          "fields": [
+            "Calendário.Ano-Trimestre"
+          ],
+          "slicer_mode": "Dropdown",
+          "field": "Calendário.Ano-Trimestre",
+          "role": "filtro"
+        }
+      ]
+    },
+    {
+      "name": "DRE por empresa",
+      "internal_name": "2e3cad65d00c435f9b75a1e3c52c8f23",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "cb0cccfec490424e",
+          "type": "slicer",
+          "x": 1064.0,
+          "y": 24.0,
+          "width": 192.0,
+          "height": 64.0,
+          "z": 1000,
+          "fields": [
+            "Empresa.Empresa"
+          ],
+          "slicer_mode": "Dropdown",
+          "field": "Empresa.Empresa",
+          "role": "filtro"
+        },
+        {
+          "id": "50028bea28ae48fe",
+          "type": "textbox",
+          "x": 856.0,
+          "y": 416.0,
+          "width": 400.0,
+          "height": 280.0,
+          "z": 4000,
+          "role": "nota"
+        },
+        {
+          "id": "13f0c05d8bee41e4",
+          "type": "clusteredColumnChart",
+          "x": 856.0,
+          "y": 104.0,
+          "width": 400.0,
+          "height": 296.0,
+          "z": 3000,
+          "title": "Receita líquida por ano fiscal (R$ mi)",
+          "fields": [
+            "DRE Anual.Ano fiscal",
+            "Medidas.Receita (ano fiscal)"
+          ],
+          "role": "comparacao"
+        },
+        {
+          "id": "04b1cc5cf2f04d12",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 24.0,
+          "width": 816.0,
+          "height": 64.0,
+          "z": 0,
+          "role": "identidade"
+        },
+        {
+          "id": "20a24ab3837a4895",
+          "type": "pivotTable",
+          "x": 24.0,
+          "y": 104.0,
+          "width": 816.0,
+          "height": 592.0,
+          "z": 2000,
+          "title": "DRE consolidada (R$ milhões)",
+          "fields": [
+            "DRE Anual.Ano fiscal",
+            "Conta.Grupo",
+            "Conta.Linha",
+            "Medidas.Valor DRE (ano fiscal)"
+          ],
+          "role": "detalhe",
+          "principal": true
+        }
+      ]
+    },
+    {
+      "name": "Evolução",
+      "internal_name": "010cc6f71c5144ef8dc98cae0046bfdd",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "764e685d0f464446",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 24.0,
+          "width": 816.0,
+          "height": 64.0,
+          "z": 0,
+          "role": "identidade"
+        },
+        {
+          "id": "7a32a8ad40cc4875",
+          "type": "lineChart",
+          "x": 24.0,
+          "y": 104.0,
+          "width": 1232.0,
+          "height": 288.0,
+          "z": 2000,
+          "title": "Margem líquida, últimos 12 meses",
+          "fields": [
+            "Calendário.Ano-Trimestre",
+            "Empresa.Empresa",
+            "Medidas.Margem Líquida"
+          ],
+          "role": "tendencia",
+          "principal": true
+        },
+        {
+          "id": "471cddde71274375",
+          "type": "slicer",
+          "x": 1064.0,
+          "y": 24.0,
+          "width": 192.0,
+          "height": 64.0,
+          "z": 1000,
+          "fields": [
+            "Empresa.Segmento"
+          ],
+          "slicer_mode": "Dropdown",
+          "field": "Empresa.Segmento",
+          "role": "filtro"
+        },
+        {
+          "id": "3da93a7f7cdb4b20",
+          "type": "lineChart",
+          "x": 24.0,
+          "y": 408.0,
+          "width": 1232.0,
+          "height": 288.0,
+          "z": 3000,
+          "title": "Margem bruta da operação, últimos 12 meses",
+          "fields": [
+            "Calendário.Ano-Trimestre",
+            "Empresa.Empresa",
+            "Medidas.Margem Bruta da Operação"
+          ],
+          "role": "tendencia"
+        }
+      ]
+    },
+    {
+      "name": "Simulador",
+      "internal_name": "simulador",
+      "type": "normal",
+      "hidden": false,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "id": "51a0c0de00000003",
+          "type": "slicer",
+          "x": 1064.0,
+          "y": 24.0,
+          "width": 192.0,
+          "height": 64.0,
+          "z": 3000,
+          "fields": [
+            "Empresa.Empresa"
+          ],
+          "slicer_mode": "Dropdown",
+          "field": "Empresa.Empresa",
+          "role": "filtro"
+        },
+        {
+          "id": "51a0c0de00000004",
+          "type": "slicer",
+          "x": 24.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 4000,
+          "fields": [
+            "Variação de preço.Variação de preço"
+          ],
+          "slicer_mode": "Single",
+          "field": "Variação de preço.Variação de preço",
+          "role": "filtro"
+        },
+        {
+          "id": "51a0c0de0000000d",
+          "type": "tableEx",
+          "x": 648.0,
+          "y": 328.0,
+          "width": 608.0,
+          "height": 368.0,
+          "z": 13000,
+          "title": "Margens de todas as empresas no mesmo cenário",
+          "fields": [
+            "Empresa.Empresa",
+            "Medidas.Margem EBIT",
+            "Medidas.Margem EBIT simulada",
+            "Medidas.Margem Líquida",
+            "Medidas.Margem Líquida simulada",
+            "Medidas.Preço que zera o EBIT"
+          ],
+          "role": "detalhe"
+        },
+        {
+          "id": "51a0c0de0000000c",
+          "type": "waterfallChart",
+          "x": 24.0,
+          "y": 328.0,
+          "width": 608.0,
+          "height": 368.0,
+          "z": 12000,
+          "title": "Do lucro líquido atual ao simulado (R$ mi)",
+          "fields": [
+            "Efeito do cenário.Etapa",
+            "Medidas.Efeito no lucro"
+          ],
+          "role": "comparacao",
+          "principal": true
+        },
+        {
+          "id": "51a0c0de00000005",
+          "type": "slicer",
+          "x": 336.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 5000,
+          "fields": [
+            "Variação do custo.Variação do custo"
+          ],
+          "slicer_mode": "Single",
+          "field": "Variação do custo.Variação do custo",
+          "role": "filtro"
+        },
+        {
+          "id": "51a0c0de00000002",
+          "type": "slicer",
+          "x": 856.0,
+          "y": 24.0,
+          "width": 192.0,
+          "height": 64.0,
+          "z": 2000,
+          "fields": [
+            "Calendário.Ano-Trimestre"
+          ],
+          "slicer_mode": "Dropdown",
+          "field": "Calendário.Ano-Trimestre",
+          "role": "filtro"
+        },
+        {
+          "id": "51a0c0de0000000b",
+          "type": "card",
+          "x": 960.0,
+          "y": 216.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 11000,
+          "fields": [
+            "Medidas.Margem EBIT simulada"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "51a0c0de00000007",
+          "type": "card",
+          "x": 960.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 7000,
+          "fields": [
+            "Medidas.Preço que zera o EBIT"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "51a0c0de00000009",
+          "type": "card",
+          "x": 336.0,
+          "y": 216.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 9000,
+          "fields": [
+            "Medidas.Lucro Líquido simulado"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "51a0c0de0000000a",
+          "type": "card",
+          "x": 648.0,
+          "y": 216.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 10000,
+          "fields": [
+            "Medidas.Margem Líquida simulada"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "51a0c0de00000008",
+          "type": "card",
+          "x": 24.0,
+          "y": 216.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 8000,
+          "fields": [
+            "Medidas.Lucro Líquido"
+          ],
+          "role": "kpi"
+        },
+        {
+          "id": "51a0c0de00000001",
+          "type": "textbox",
+          "x": 24.0,
+          "y": 24.0,
+          "width": 816.0,
+          "height": 64.0,
+          "z": 1000,
+          "role": "identidade"
+        },
+        {
+          "id": "51a0c0de00000006",
+          "type": "slicer",
+          "x": 648.0,
+          "y": 104.0,
+          "width": 296.0,
+          "height": 96.0,
+          "z": 6000,
+          "fields": [
+            "Variação das despesas.Variação das despesas"
+          ],
+          "slicer_mode": "Single",
+          "field": "Variação das despesas.Variação das despesas",
+          "role": "filtro"
+        }
+      ]
+    }
+  ],
+  "decisoes": [
+    "Proposta do motor revisada à mão: ele empilhava gráficos e tabelas em faixas de largura total (tabela do Resumo e matriz da DRE com 200 px, nota da DRE com 64 px, sliders com 56 px). Mantida a composição original, já em Z, e encaixada no grid de 1280×720 (unidade 8, margem 24, calha 16, colunas de 88).",
+    "Cabeçalho igual em todas as páginas: título em 8 colunas (24, 24, 832×64) e filtros de 2 colunas à direita, com a mesma largura (192).",
+    "Filtro do mesmo campo na mesma posição em todas as páginas: Trimestre em x=856, Segmento e Empresa em x=1064.",
+    "Resumo: os 4 KPIs com 3 colunas cada (296×96). Abaixo, o gráfico principal (Margem líquida por empresa) à esquerda com 5 colunas e a tabela com 7, porque ela tem 7 colunas de dados (572 px de colunas fixas).",
+    "Ponte: gráfico principal e tabela lado a lado, 6 colunas cada, altura total (592).",
+    "DRE: matriz principal com 8 colunas e altura total; à direita, o gráfico de receita (296) e a nota de leitura (280), 4 colunas.",
+    "Evolução: as duas linhas na largura total, uma sobre a outra, porque o eixo tem 26 trimestres; lado a lado, a de 504 px apertaria os rótulos.",
+    "Simulador: os 3 sliders e o cartão 'Preço que zera o EBIT' numa linha de 4×3 colunas (96 de altura, como os cartões); os 4 cartões de resultado na linha seguinte; cascata (principal) e tabela lado a lado, 6 colunas cada.",
+    "Os sliders ficaram com 96 px de altura, acima dos 90 de antes: a barra do slider não cabia com o padding do tema."
+  ],
+  "limitacoes": [
+    "Simulador: a linha de baixo ficou com 368 px (antes 390): a tabela de 10 empresas + total pode mostrar barra de rolagem; conferir no Desktop.",
+    "Ordem de tabulação continua a original (pbix_move_visual não altera tabOrder)."
+  ]
+}

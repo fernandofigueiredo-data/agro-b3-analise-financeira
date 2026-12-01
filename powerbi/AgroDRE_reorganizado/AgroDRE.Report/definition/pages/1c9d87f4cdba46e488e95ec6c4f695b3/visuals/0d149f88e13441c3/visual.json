@@ -1,0 +1,49 @@
+{
+  "name": "0d149f88e13441c3",
+  "position": {
+    "x": 24.0,
+    "y": 24.0,
+    "z": 0,
+    "width": 816.0,
+    "height": 64.0,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Onde a margem se perdeu?",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontWeight": "bold",
+                      "color": "#1F2A22"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Pontos percentuais da receita, 12 meses até o trimestre escolhido × 3 anos antes. As seis parcelas somam a variação da margem líquida.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#56605A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json"
+}

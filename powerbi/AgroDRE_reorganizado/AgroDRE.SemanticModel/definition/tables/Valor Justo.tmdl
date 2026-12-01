@@ -1,0 +1,75 @@
+/// Ganho ou perda com o valor justo dos ativos biológicos (lavoura e gado reavaliados), por trimestre.
+/// A conta é achada pela descrição em cada documento da CVM. Linha diz se o valor está dentro
+/// da receita ou do custo. São Martinho e Raízen não abrem essa conta na CVM.
+table 'Valor Justo'
+	lineageTag: 7235bfc9-36ea-4c76-a054-3732e958306f
+
+	column cnpj
+		dataType: string
+		isHidden
+		lineageTag: d9caf9f9-5c15-4fdd-aa0a-3866458be829
+		summarizeBy: none
+		sourceColumn: cnpj
+
+	/// "receita" ou "custo": onde o valor justo entra na DRE da empresa.
+	column Linha
+		dataType: string
+		lineageTag: 4b73d84a-a94e-4da3-9867-9ab913d54da2
+		summarizeBy: none
+		sourceColumn: linha
+
+	column Início
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1ca61ebb-3bfb-4c9a-817d-2d597e9910e8
+		summarizeBy: none
+		sourceColumn: dt_ini
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e13e6d7b-673c-4647-8f65-79514309267e
+		summarizeBy: none
+		sourceColumn: dt_fim
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Valor (R$)'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: f395851e-a2d4-4876-be4e-c3f172ce63c2
+		summarizeBy: none
+		sourceColumn: valor
+
+	column Origem
+		dataType: string
+		lineageTag: 709fd01b-e3ea-4468-add3-8bd239e844dc
+		summarizeBy: none
+		sourceColumn: origem
+
+	column 'Trimestre fiscal'
+		dataType: int64
+		formatString: 0
+		lineageTag: d41ede9b-86e6-43bd-94fd-66f58efd99d3
+		summarizeBy: none
+		sourceColumn: trimestre_fiscal
+
+	column 'Ano fiscal'
+		dataType: string
+		lineageTag: 01f532fd-85d0-4173-afcd-5de94a2a0dcb
+		summarizeBy: none
+		sourceColumn: ano_fiscal
+
+	partition 'Valor Justo' = m
+		mode: import
+		source =
+				let
+					Fonte = Parquet.Document(File.Contents(PastaSaidas & "f_valor_justo_trimestral.parquet")),
+					Colunas = Table.SelectColumns(Fonte, {"cnpj", "linha", "dt_ini", "dt_fim", "valor", "origem", "trimestre_fiscal", "ano_fiscal"}),
+					Tipos = Table.TransformColumnTypes(Colunas, {{"dt_ini", type date}, {"dt_fim", type date}, {"valor", type number}, {"trimestre_fiscal", Int64.Type}})
+				in
+					Tipos
+

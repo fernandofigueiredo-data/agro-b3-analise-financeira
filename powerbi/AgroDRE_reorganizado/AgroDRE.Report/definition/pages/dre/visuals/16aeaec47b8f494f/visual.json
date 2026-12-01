@@ -1,0 +1,38 @@
+{
+  "name": "16aeaec47b8f494f",
+  "position": {
+    "x": 648.0,
+    "y": 104.0,
+    "z": 10000,
+    "width": 296.0,
+    "height": 96.0,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Margem EBIT"
+                }
+              },
+              "queryRef": "Medidas.Margem EBIT",
+              "displayName": "Margem EBIT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json"
+}

@@ -1,0 +1,20 @@
+/// Parâmetro do simulador: variação das despesas com vendas e administrativas, em %.
+/// Valores inteiros de −30 a +30; a medida 'Cenário: despesas' divide por 100.
+table 'Variação das despesas'
+	lineageTag: a76f97a1-b8a8-4e2e-8bf1-99fcbd80fc3e
+
+	column 'Variação das despesas'
+		formatString: +0"%";-0"%";0"%"
+		lineageTag: b8bfbacb-de80-418a-94ff-a2227b2022a7
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Variação das despesas' = calculated
+		mode: import
+		source = GENERATESERIES ( -30, 30, 1 )
+

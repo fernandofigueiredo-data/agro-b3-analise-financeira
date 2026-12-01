@@ -1,0 +1,36 @@
+/// IPCA mensal do Banco Central (série SGS 433), com índice acumulado de base 100 em jan/2019.
+table IPCA
+	isHidden
+	lineageTag: 5064a168-7a11-4d9e-84ce-4c587f8ee9a8
+
+	column Mês
+		dataType: dateTime
+		formatString: mm/yyyy
+		lineageTag: 20ef8e42-167a-469b-b3f9-6642a2032e1e
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'IPCA do mês (%)'
+		dataType: double
+		lineageTag: 2d5156bd-d2a6-465e-ab46-5796fc4b9db8
+		summarizeBy: none
+		sourceColumn: ipca_mes_pct
+
+	column Índice
+		dataType: double
+		lineageTag: 5d4f451d-4783-4942-8acc-e2a83f292d30
+		summarizeBy: none
+		sourceColumn: indice
+
+	partition IPCA = m
+		mode: import
+		source =
+				let
+					Fonte = Parquet.Document(File.Contents(PastaSaidas & "d_ipca.parquet")),
+					Colunas = Table.SelectColumns(Fonte, {"mes", "ipca_mes_pct", "indice"}),
+					Tipos = Table.TransformColumnTypes(Colunas, {{"mes", type date}, {"ipca_mes_pct", type number}, {"indice", type number}})
+				in
+					Tipos
+

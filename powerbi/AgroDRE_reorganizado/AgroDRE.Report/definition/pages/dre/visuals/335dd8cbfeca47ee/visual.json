@@ -1,0 +1,38 @@
+{
+  "name": "335dd8cbfeca47ee",
+  "position": {
+    "x": 336.0,
+    "y": 104.0,
+    "z": 4000,
+    "width": 296.0,
+    "height": 96.0,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Margem Bruta da Operação"
+                }
+              },
+              "queryRef": "Medidas.Margem Bruta da Operação",
+              "displayName": "Margem bruta da operação"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json"
+}

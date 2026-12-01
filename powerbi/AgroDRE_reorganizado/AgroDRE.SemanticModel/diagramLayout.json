@@ -1,0 +1,214 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 300
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1008.3397759890314,
+            "y": 513.91556226385524
+          },
+          "nodeIndex": "Medidas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 296.96080271808029,
+            "y": 411.14235691800593
+          },
+          "nodeIndex": "Calendário",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 774.20681204387108,
+            "y": 977.8311245277107
+          },
+          "nodeIndex": "Conta",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 487.53636444721263,
+            "y": 714.81121818677252
+          },
+          "nodeIndex": "DRE Anual",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 774.3397759890313,
+            "y": 606.46606733289923
+          },
+          "nodeIndex": "DRE Trimestral",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1292.3397759890313,
+            "y": 599.91556226385524
+          },
+          "nodeIndex": "Efeito do cenário",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 586.76317024892728,
+            "y": 278.65061858895956
+          },
+          "nodeIndex": "Empresa",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1576.3397759890313,
+            "y": 587.91556226385524
+          },
+          "nodeIndex": "Indicador",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1860.3397759890313,
+            "y": 587.91556226385524
+          },
+          "nodeIndex": "IPCA",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 2144.3397759890313,
+            "y": 599.91556226385524
+          },
+          "nodeIndex": "Moeda",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2428.3397759890313,
+            "y": 599.91556226385524
+          },
+          "nodeIndex": "Período",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 645.4408602946412,
+            "y": -50
+          },
+          "nodeIndex": "Valor Justo",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 2712.3397759890313,
+            "y": 563.91556226385524
+          },
+          "nodeIndex": "Variação das despesas",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 2996.3397759890313,
+            "y": 563.91556226385524
+          },
+          "nodeIndex": "Variação de preço",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 3280.3397759890313,
+            "y": 563.91556226385524
+          },
+          "nodeIndex": "Variação do custo",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 107.01134604593699
+          },
+          "nodeIndex": "Venda de Fazenda",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 15
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

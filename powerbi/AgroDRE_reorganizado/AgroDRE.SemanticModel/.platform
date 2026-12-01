@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AgroDRE"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "01cb0793-8f9e-4d28-ab16-7d3344c900e1"
+  }
+}

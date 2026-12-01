@@ -1,0 +1,67 @@
+/// Ganho com venda de fazenda, por trimestre. Só a BrasilAgro tem essa conta, dentro da receita.
+/// A conta é achada pela descrição em cada documento da CVM, como o valor justo.
+table 'Venda de Fazenda'
+	lineageTag: 7aab6142-50aa-48ce-8aae-93b480cc6360
+
+	column cnpj
+		dataType: string
+		isHidden
+		lineageTag: ef338f29-9163-4512-8c89-da3a50b8019c
+		summarizeBy: none
+		sourceColumn: cnpj
+
+	column Início
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 8716b360-1101-4a97-947d-7352012cd44b
+		summarizeBy: none
+		sourceColumn: dt_ini
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d10c5798-8ef6-4475-b9f3-616b6d4e815c
+		summarizeBy: none
+		sourceColumn: dt_fim
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Valor (R$)'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: 42062ae9-6e6b-4181-afee-3a4db19ec436
+		summarizeBy: none
+		sourceColumn: valor
+
+	column Origem
+		dataType: string
+		lineageTag: d74e6a38-e2d6-48df-8921-36fc368a80f9
+		summarizeBy: none
+		sourceColumn: origem
+
+	column 'Trimestre fiscal'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c1165c7-2b64-49eb-84cb-b3d792cce747
+		summarizeBy: none
+		sourceColumn: trimestre_fiscal
+
+	column 'Ano fiscal'
+		dataType: string
+		lineageTag: 93b147b0-603e-4d34-a7a2-9040056e80cf
+		summarizeBy: none
+		sourceColumn: ano_fiscal
+
+	partition 'Venda de Fazenda' = m
+		mode: import
+		source =
+				let
+					Fonte = Parquet.Document(File.Contents(PastaSaidas & "f_venda_fazenda_trimestral.parquet")),
+					Colunas = Table.SelectColumns(Fonte, {"cnpj", "dt_ini", "dt_fim", "valor", "origem", "trimestre_fiscal", "ano_fiscal"}),
+					Tipos = Table.TransformColumnTypes(Colunas, {{"dt_ini", type date}, {"dt_fim", type date}, {"valor", type number}, {"trimestre_fiscal", Int64.Type}})
+				in
+					Tipos
+

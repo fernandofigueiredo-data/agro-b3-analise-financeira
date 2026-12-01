@@ -1,0 +1,107 @@
+/// Plano de contas fixo da DRE da CVM, com a hierarquia Grupo → Linha para a matriz.
+table Conta
+	lineageTag: 8defb866-4e91-4fa1-a35e-efbea0372960
+
+	column Código
+		dataType: string
+		isKey
+		lineageTag: c8460577-400b-46c3-891e-d897e20a3599
+		summarizeBy: none
+		sourceColumn: cd_conta
+
+	column 'Descrição CVM'
+		dataType: string
+		lineageTag: b1bf1a4b-d399-4ffc-b4c4-fd543f9f064a
+		summarizeBy: none
+		sourceColumn: ds_conta
+
+	column Conta
+		dataType: string
+		lineageTag: 1a291dda-1388-4846-a840-51705b8ea343
+		summarizeBy: none
+		sourceColumn: nome_curto
+		sortByColumn: Ordem
+
+	column Nível
+		dataType: int64
+		formatString: 0
+		lineageTag: cd62264a-4ab7-4ed0-ad2f-eed345f43cd6
+		summarizeBy: none
+		sourceColumn: nivel
+
+	column 'Conta pai'
+		dataType: string
+		isHidden
+		lineageTag: b7201b00-c967-4b19-9372-7825faf71a18
+		summarizeBy: none
+		sourceColumn: conta_pai
+
+	/// Verdadeiro para lucro bruto, EBIT, lucro antes dos impostos e lucros.
+	column Subtotal
+		dataType: boolean
+		lineageTag: f9d9a0e7-9de7-4730-83db-a850ae28cf60
+		summarizeBy: none
+		sourceColumn: subtotal
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 69aeb44d-630c-43b3-82ed-f8e2042ba1c8
+		summarizeBy: none
+		sourceColumn: ordem
+
+	column Grupo
+		dataType: string
+		lineageTag: a1414e1a-2691-4ffe-aa52-bd1b1ca003f2
+		summarizeBy: none
+		sourceColumn: grupo
+		sortByColumn: 'Ordem do grupo'
+
+	column 'Ordem do grupo'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 06758929-ee40-4bb5-bc7c-cb014b14443a
+		summarizeBy: none
+		sourceColumn: ordem_grupo
+
+	/// Conta de nível 2 (vazia nas contas de nível 1).
+	column Linha
+		dataType: string
+		lineageTag: 410d1215-7050-43d3-a8ac-e368c70be39b
+		summarizeBy: none
+		sourceColumn: linha
+		sortByColumn: 'Ordem da linha'
+
+	column 'Ordem da linha'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e92925f6-363f-406e-b7b0-30adbaa37f27
+		summarizeBy: none
+		sourceColumn: ordem_linha
+
+	hierarchy DRE
+		lineageTag: 266f48bf-ae26-43a5-9362-f110d6a16943
+
+		level Grupo
+			lineageTag: 6cb32a8e-4c5d-4b4d-a31b-742ced2482ef
+			column: Grupo
+
+		level Linha
+			lineageTag: 87514f26-c81b-404e-be4c-2c69c477ad6b
+			column: Linha
+
+	partition Conta = m
+		mode: import
+		source =
+				let
+					Fonte = Parquet.Document(File.Contents(PastaSaidas & "d_conta.parquet")),
+					Colunas = Table.SelectColumns(Fonte, {"cd_conta", "ds_conta", "nome_curto", "nivel", "conta_pai", "subtotal", "ordem", "grupo", "ordem_grupo", "linha"}),
+					// Linha vazia recebe ordem 0, para que "ordenar por coluna" tenha um único valor por linha.
+					OrdemLinha = Table.AddColumn(Colunas, "ordem_linha", each if [linha] = null then 0 else [ordem]),
+					Tipos = Table.TransformColumnTypes(OrdemLinha, {{"nivel", Int64.Type}, {"subtotal", type logical}, {"ordem", Int64.Type}, {"ordem_grupo", Int64.Type}, {"ordem_linha", Int64.Type}})
+				in
+					Tipos
+

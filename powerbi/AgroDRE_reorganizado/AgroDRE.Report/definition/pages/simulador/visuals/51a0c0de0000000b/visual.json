@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "51a0c0de0000000b",
+  "position": {
+    "x": 960.0,
+    "y": 216.0,
+    "z": 11000,
+    "width": 296.0,
+    "height": 96.0,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Margem EBIT simulada"
+                }
+              },
+              "queryRef": "Medidas.Margem EBIT simulada",
+              "displayName": "Margem EBIT simulada"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

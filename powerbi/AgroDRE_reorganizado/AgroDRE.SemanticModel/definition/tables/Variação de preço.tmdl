@@ -1,0 +1,20 @@
+/// Parâmetro do simulador: variação do preço de venda (aplicada à receita de vendas, sem valor justo e sem venda de fazenda), em %.
+/// Valores inteiros de −30 a +30; a medida 'Cenário: preço' divide por 100.
+table 'Variação de preço'
+	lineageTag: 4f7eefe7-8150-42a6-adae-4b9faa557100
+
+	column 'Variação de preço'
+		formatString: +0"%";-0"%";0"%"
+		lineageTag: eaf648f7-a7e3-4d93-8f08-91733270e945
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Variação de preço' = calculated
+		mode: import
+		source = GENERATESERIES ( -30, 30, 1 )
+

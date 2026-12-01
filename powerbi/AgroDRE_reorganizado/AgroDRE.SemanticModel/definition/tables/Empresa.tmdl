@@ -1,0 +1,66 @@
+/// Uma linha por empresa do recorte do agro.
+table Empresa
+	lineageTag: a0a2a4eb-43d0-48f9-a804-7dc35fe8cd92
+
+	column CNPJ
+		dataType: string
+		isKey
+		lineageTag: cddd7b01-abc7-4f30-9a52-e0c6ee46d726
+		summarizeBy: none
+		sourceColumn: cnpj
+
+	column 'Código CVM'
+		dataType: string
+		lineageTag: 6c74b19a-8f3d-4c9c-94b8-aa485432ad17
+		summarizeBy: none
+		sourceColumn: cd_cvm
+
+	column 'Razão social'
+		dataType: string
+		lineageTag: b275ac4d-ee2a-4ca5-9e34-63241cba8108
+		summarizeBy: none
+		sourceColumn: razao_social
+
+	column Empresa
+		dataType: string
+		lineageTag: 976d7b92-00ca-4b75-9e0c-bd3a1167cec5
+		summarizeBy: none
+		sourceColumn: empresa
+
+	/// Cana, Grãos e terras, Insumos e revenda ou Armazenagem.
+	column Segmento
+		dataType: string
+		lineageTag: ac351469-f549-4850-9233-7ae14a8801be
+		summarizeBy: none
+		sourceColumn: segmento
+
+	column 'Setor CVM'
+		dataType: string
+		lineageTag: 46ada8e9-591d-44e5-a7b8-997cd9b6597e
+		summarizeBy: none
+		sourceColumn: setor_cvm
+
+	column Situação
+		dataType: string
+		lineageTag: 1198dfa0-d7b7-4cf9-b68c-27a61ba0dd11
+		summarizeBy: none
+		sourceColumn: situacao_emissor
+
+	/// Mês em que a empresa fecha o ano fiscal (3 = março, safra de cana).
+	column 'Mês de fechamento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b5c3107-ff00-490a-8f43-05d63c85fff7
+		summarizeBy: none
+		sourceColumn: mes_fim_exercicio
+
+	partition Empresa = m
+		mode: import
+		source =
+				let
+					Fonte = Parquet.Document(File.Contents(PastaSaidas & "d_empresa.parquet")),
+					Colunas = Table.SelectColumns(Fonte, {"cnpj", "cd_cvm", "razao_social", "empresa", "segmento", "setor_cvm", "situacao_emissor", "mes_fim_exercicio"}),
+					Tipos = Table.TransformColumnTypes(Colunas, {{"mes_fim_exercicio", Int64.Type}})
+				in
+					Tipos
+

@@ -1,0 +1,7 @@
+/// Pasta onde o pipeline grava os arquivos Parquet (agro-dre-cvm/saidas), terminando em barra.
+/// No Parallels, a pasta pessoal do Mac costuma aparecer como \\Mac\Home.
+expression PastaSaidas = "\\Mac\Home\Documents\análise-de-dados\projetos_github\agro-dre-cvm\saidas\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 04caf266-cda0-469b-a403-694012e04b1f
+
+	annotation PBI_ResultType = Text
+

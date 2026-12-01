@@ -1,0 +1,54 @@
+// Conferência do modelo: cole na exibição de consulta DAX do Power BI Desktop e compare
+// com saidas/conferencia.csv (gerado por scripts/gerar_conferencia.py).
+
+// 1) Últimos 12 meses até 31/12/2025, por empresa
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        Empresa[Segmento],
+        Empresa[Empresa],
+        "Receita 12m", [Receita],
+        "Lucro Líquido 12m", [Lucro Líquido],
+        "Margem EBIT 12m", [Margem EBIT],
+        "Mediana EBIT do segmento", [Mediana do segmento]
+    ),
+    'Período'[Visão] = "Últimos 12 meses",
+    'Calendário'[Data] = DATE ( 2025, 12, 31 )
+)
+ORDER BY Empresa[Segmento], Empresa[Empresa]
+
+// 2) CAGR da receita entre os 12 meses de 2021 e os de 2025
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( Empresa[Empresa], "CAGR Receita 2021-2025", [CAGR Receita] ),
+    'Calendário'[Ano] >= 2021 && 'Calendário'[Ano] <= 2025
+)
+ORDER BY Empresa[Empresa]
+
+// 3) Receita anual da São Martinho na safra 2024/25 (esperado: 7.162 mi, igual à DFP)
+EVALUATE
+CALCULATETABLE (
+    ROW ( "Receita (ano fiscal)", [Receita (ano fiscal)] ),
+    Empresa[Empresa] = "São Martinho",
+    'DRE Anual'[Ano fiscal] = "2024/25"
+)
+
+// 4) Margem bruta da operação, preço que zera o EBIT e lucro no cenário de teste
+//    (preço −10%, custo +5%, despesas −5%), últimos 12 meses até 31/12/2025.
+//    Compare com as três últimas colunas de saidas/conferencia.csv. Na SLC, o lucro simulado esperado é −152 mi.
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        Empresa[Empresa],
+        "Margem Bruta da Operação", [Margem Bruta da Operação],
+        "Preço que zera o EBIT", CALCULATE ( [Preço que zera o EBIT], REMOVEFILTERS ( 'Variação do custo' ), REMOVEFILTERS ( 'Variação das despesas' ) ),
+        "Lucro simulado no cenário", [Lucro Líquido simulado]
+    ),
+    'Período'[Visão] = "Últimos 12 meses",
+    'Calendário'[Data] = DATE ( 2025, 12, 31 ),
+    'Variação de preço'[Variação de preço] = -10,
+    'Variação do custo'[Variação do custo] = 5,
+    'Variação das despesas'[Variação das despesas] = -5
+)
+ORDER BY Empresa[Empresa]
+

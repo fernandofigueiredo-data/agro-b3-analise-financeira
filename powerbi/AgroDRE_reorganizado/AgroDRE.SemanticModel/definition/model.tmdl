@@ -1,0 +1,34 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","CalcGroup","DaxQueryView_Desktop"]
+
+annotation PBI_QueryOrder = ["Empresa","Conta","IPCA","DRE Trimestral","DRE Anual","Valor Justo","Venda de Fazenda","PastaSaidas"]
+
+ref table Empresa
+ref table Conta
+ref table Calendário
+ref table IPCA
+ref table 'DRE Trimestral'
+ref table 'DRE Anual'
+ref table 'Valor Justo'
+ref table 'Venda de Fazenda'
+ref table Medidas
+ref table Período
+ref table Indicador
+ref table Moeda
+ref table 'Variação de preço'
+ref table 'Variação do custo'
+ref table 'Variação das despesas'
+ref table 'Efeito do cenário'
+
+ref cultureInfo pt-BR
+
