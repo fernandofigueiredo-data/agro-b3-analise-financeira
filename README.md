@@ -87,7 +87,10 @@ Os demais comandos estão em [Python](projetos/python/README.md) e o painel em [
 
 ## Contato
 
-GitHub: [fernandofigueiredo-data](https://github.com/fernandofigueiredo-data)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fernandofigueiredoalves/)
+
+- LinkedIn: [linkedin.com/in/fernandofigueiredoalves](https://www.linkedin.com/in/fernandofigueiredoalves/)
+- GitHub: [fernandofigueiredo-data](https://github.com/fernandofigueiredo-data)
 
 ---
 
