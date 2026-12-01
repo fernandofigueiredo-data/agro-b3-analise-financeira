@@ -40,7 +40,7 @@
 | Página | Filtro fixo (oculto) | O que mostra |
 |---|---|---|
 | Resumo | Últimos 12 meses | Receita e margens do grupo, margem líquida por empresa e tabela com margem bruta da operação. Filtros: trimestre (padrão 2025 T4) e segmento |
-| Onde a margem se perdeu | Variação 3 anos | Barra empilhada e tabela com as seis parcelas da ponte por empresa. Com 2025 T4, compara com os 12 meses até dez/2022 |
+| Onde a margem se perdeu | Variação 3 anos | Barra empilhada e tabela com as seis parcelas da ponte por empresa, em pontos percentuais. Com 2025 T4, compara com os 12 meses até dez/2022. O total só inclui empresas com as duas janelas completas |
 | DRE por empresa | — | Matriz da DRE (Grupo → Linha) por ano fiscal da DFP, receita por ano e as ressalvas de leitura. Filtro de empresa (padrão São Martinho) |
 | Evolução | Últimos 12 meses, de 2020 T1 a 2026 T2 | Margem líquida e margem bruta da operação de 12 meses, trimestre a trimestre, por empresa. Filtro de segmento (padrão Cana) |
 | Simulador | Últimos 12 meses | Três controles deslizantes (preço, custo, despesas), cartões com lucro e margens simulados e o preço que zera o EBIT, cascata do lucro atual ao simulado e tabela com todas as empresas no mesmo cenário. Filtros: trimestre (padrão 2025 T4) e empresa (padrão SLC Agrícola; a tabela ignora esse filtro) |
@@ -49,6 +49,7 @@
 
 - **Comparar empresas:** use o item **Últimos 12 meses** do grupo `Período`. Ele soma os 4 trimestres que terminam na data e descarta empresas sem os 4. É isso que permite comparar a São Martinho (ano fiscal até março) com a SLC (até dezembro).
 - **Visão anual:** use as medidas "(ano fiscal)", que leem a DFP. Os 4 trimestres podem não somar o ano quando a empresa refez um trimestre depois (`../../saidas/checagens.csv`).
+- **Variação 3 anos:** só entra empresa com as duas janelas completas, e medidas em % saem em pontos percentuais (multiplicadas por 100, com o sufixo "pp"). A consulta 5 de `conferencia.dax` confere o total.
 - **Margens:** a variação que faz sentido é **Variação 12 meses**, em pontos percentuais. A "Variação 12 meses %" mede a variação relativa da própria margem.
 - **Simulador:** a variação de preço vale para a receita de vendas, sem valor justo e sem venda de fazenda, e não muda o volume. O imposto sobre a diferença usa 34% fixo, sem prejuízo fiscal acumulado nem incentivos. Nas revendas, preço e custo andam juntos: mexa nos dois.
 - **Total de segmento no CAGR:** o conjunto de empresas pode mudar entre o início e o fim (a Cerradinho, por exemplo, não tem 2021 completo).

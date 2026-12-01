@@ -62,12 +62,23 @@ table Período
 				RETURN
 					CALCULATE ( SELECTEDMEASURE (), janela, KEEPFILTERS ( empresasCompletas ) )
 
-		/// Diferença entre os últimos 12 meses e os 12 meses de 3 anos antes. Para margens, em pontos percentuais.
+		/// Diferença entre os últimos 12 meses e os 12 meses de 3 anos antes.
+		/// Só entram empresas com as duas janelas completas, para o total comparar o mesmo grupo.
+		/// Medidas em % (margens e parcelas da ponte) saem em pontos percentuais: 0,05 vira 5,0 pp.
 		calculationItem 'Variação 3 anos' =
-				VAR atual = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "Últimos 12 meses" )
-				VAR anterior = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "12 meses, 3 anos antes" )
+				VAR comparaveis =
+					FILTER (
+						VALUES ( Empresa[CNPJ] ),
+						NOT ISBLANK ( CALCULATE ( [Receita], 'Período'[Visão] = "Últimos 12 meses" ) )
+							&& NOT ISBLANK ( CALCULATE ( [Receita], 'Período'[Visão] = "12 meses, 3 anos antes" ) )
+					)
+				VAR atual = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "Últimos 12 meses", KEEPFILTERS ( comparaveis ) )
+				VAR anterior = CALCULATE ( SELECTEDMEASURE (), 'Período'[Visão] = "12 meses, 3 anos antes", KEEPFILTERS ( comparaveis ) )
+				VAR emPontos = SEARCH ( "%", SELECTEDMEASUREFORMATSTRING (), 1, 0 ) > 0
 				RETURN
-					IF ( NOT ISBLANK ( atual ) && NOT ISBLANK ( anterior ), atual - anterior )
+					IF ( NOT ISBLANK ( atual ) && NOT ISBLANK ( anterior ), IF ( emPontos, ( atual - anterior ) * 100, atual - anterior ) )
+
+			formatStringDefinition = IF ( SEARCH ( "%", SELECTEDMEASUREFORMATSTRING (), 1, 0 ) > 0, "+0.0 ""pp"";-0.0 ""pp"";0.0 ""pp""", SELECTEDMEASUREFORMATSTRING () )
 
 	column Visão
 		dataType: string

@@ -52,3 +52,19 @@ CALCULATETABLE (
 )
 ORDER BY Empresa[Empresa]
 
+
+// 5) Ponte da margem, 12 meses até dez/2025 × até dez/2022, em pontos percentuais.
+//    A AgroGalaxy fica fora (sem 4º trimestre de 2025). Esperado: Raízen −22,1 e total −16,2
+//    (total das 11 empresas com as duas janelas completas, calculado em pandas).
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        ROLLUPADDISSUBTOTAL ( Empresa[Empresa], "Total" ),
+        "Margem líquida (pp)", [Margem Líquida],
+        "Operação (pp)", [Ponte: Bruta da operação],
+        "Despesas (pp)", [Ponte: Despesas]
+    ),
+    'Período'[Visão] = "Variação 3 anos",
+    'Calendário'[Data] = DATE ( 2025, 12, 31 )
+)
+ORDER BY [Total] DESC, Empresa[Empresa]

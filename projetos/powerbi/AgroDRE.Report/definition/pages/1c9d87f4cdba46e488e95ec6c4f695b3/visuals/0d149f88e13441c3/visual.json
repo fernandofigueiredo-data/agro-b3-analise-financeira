@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pontos percentuais da receita, 12 meses até o trimestre escolhido × 3 anos antes. As seis parcelas somam a variação da margem líquida.",
+                    "value": "Pontos percentuais (pp) da receita, 12 meses até o trimestre × 3 anos antes. As 6 parcelas somam a margem líquida.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#56605A"

@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Valor justo: cana, grãos e gado são reavaliados a preço de mercado. Na BrasilAgro o ganho entra na receita; na Jalles e na Cerradinho, no custo. São Martinho e Raízen não abrem essa linha na CVM.",
+                    "value": "• Valor justo (lavoura e gado a preço de mercado): na receita da BrasilAgro, no custo da Jalles e da Cerradinho. São Martinho e Raízen não abrem a linha.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }
@@ -40,7 +40,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• BrasilAgro: a receita também inclui o ganho com venda de fazenda. Ele se concentra no 4º trimestre do ano fiscal (abr–jun) e, de 2022/23 a 2024/25, foi maior que o lucro antes dos impostos.",
+                    "value": "• BrasilAgro: a receita inclui a venda de fazenda, em geral no 4º trimestre do ano fiscal. De 2022/23 a 2024/25, ela superou o lucro antes dos impostos.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }
@@ -50,7 +50,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Jalles Machado: R$ 526 mi de outras receitas operacionais em out–dez/2022, contra cerca de R$ 50 mi nos outros trimestres.",
+                    "value": "• Jalles: R$ 526 mi de outras receitas em out–dez/2022 (o normal é cerca de R$ 50 mi).",
                     "textStyle": {
                       "fontSize": "10pt"
                     }
@@ -60,7 +60,17 @@
               {
                 "textRuns": [
                   {
-                    "value": "• AgroGalaxy está em recuperação judicial e não publicou a DFP de 2025.",
+                    "value": "• Vittia, Boa Safra, Cerradinho e Nutriplant refizeram trimestres depois: nas outras páginas, a soma dos 4 trimestres difere um pouco desta DFP.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• AgroGalaxy, em recuperação judicial, não publicou a DFP de 2025. A Raízen Energia ainda não tem ações na B3.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

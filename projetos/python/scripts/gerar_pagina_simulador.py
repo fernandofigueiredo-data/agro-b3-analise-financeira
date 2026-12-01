@@ -94,7 +94,7 @@ visual("51a0c0de0000000c", (20, 310, 600, 390), {"visualType": "waterfallChart",
 
 empresa = col("Empresa", "Empresa")
 # cabeçalhos curtos e largura fixa: com os nomes das medidas a tabela não cabia em 620px
-colunas = [("Margem EBIT", "EBIT", 70), ("Margem EBIT simulada", "EBIT simulada", 80), ("Margem Líquida", "Líquida", 70),
+colunas = [("Margem EBIT", "EBIT", 70), ("Margem EBIT simulada", "EBIT simulado", 80), ("Margem Líquida", "Líquida", 70),
            ("Margem Líquida simulada", "Líquida simulada", 80), ("Preço que zera o EBIT", "Preço que zera o EBIT", 92)]
 larguras = [{"properties": {"value": lit(f"{px}D")}, "selector": {"metadata": ref}}
             for ref, px in [("Empresa.Empresa", 112)] + [(f"Medidas.{m}", px) for m, _, px in colunas]]
