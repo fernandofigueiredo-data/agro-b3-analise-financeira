@@ -1,5 +1,5 @@
 # ─── Dados brutos (≈300 MB) ──────────────────────────────────────
-# Não vão para o GitHub. O script baixa tudo de novo: uv run scripts/pipeline_cvm.py
+# Não vão para o GitHub. O script baixa tudo de novo: uv run projetos/python/scripts/pipeline_cvm.py
 dados/
 
 # ─── Saídas ──────────────────────────────────────────────────────
@@ -8,7 +8,6 @@ saidas/validacao/
 
 # ─── Arquivos de trabalho (ficam só na máquina) ─────────────────
 contexto.md
-powerbi/Lab_1.pbix
 
 # ─── Dados sensíveis ─────────────────────────────────────────────
 .env
@@ -37,7 +36,12 @@ estilos/
 Thumbs.db
 ~$*
 
-# ─── Versão antiga do painel (vale a AgroDRE_reorganizado) ─────
-/powerbi/AgroDRE.Report/
-/powerbi/AgroDRE.SemanticModel/
-/powerbi/AgroDRE.pbip
+# ─── Sobras locais fora do portfólio ───────────────────────────
+/powerbi/
+/avaliacao_portfolio.md
+
+# ─── Editor e temporários ──────────────────────────────────────
+.vscode/
+*.tmp
+*.log
+*.bak

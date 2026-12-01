@@ -4,9 +4,9 @@
 # ///
 """Baixa e trata a DRE consolidada da CVM (DFP anual + ITR trimestral) das empresas do agro.
 
-Uso (a partir da pasta agro-dre-cvm/):
-    uv run scripts/pipeline_cvm.py                 # baixa o que falta e trata
-    uv run scripts/pipeline_cvm.py --sem-download  # só trata o que já está em dados/
+Uso (a partir da raiz do repositório):
+    uv run projetos/python/scripts/pipeline_cvm.py                 # baixa o que falta e trata
+    uv run projetos/python/scripts/pipeline_cvm.py --sem-download  # só trata o que já está em dados/
 
 Os arquivos brutos ficam em dados/ e nunca são alterados. As tabelas para o Power BI vão para saidas/:
     d_empresa, d_conta, d_ipca, f_dre_anual, f_dre_trimestral, f_dre_contas_livres,
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pandas as pd
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[3]
 DADOS = RAIZ / "dados"
 SAIDAS = RAIZ / "saidas"
 

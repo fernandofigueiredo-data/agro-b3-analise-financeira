@@ -1,5 +1,5 @@
 // Conferência do modelo: cole na exibição de consulta DAX do Power BI Desktop e compare
-// com saidas/conferencia.csv (gerado por scripts/gerar_conferencia.py).
+// com saidas/conferencia.csv (gerado por projetos/python/scripts/gerar_conferencia.py).
 
 // 1) Últimos 12 meses até 31/12/2025, por empresa
 EVALUATE

@@ -6,17 +6,17 @@
 
 Replica as regras do grupo de cálculo "Últimos 12 meses" (4 trimestres terminando na data,
 só empresas com os 4), da medida "CAGR Receita", da margem bruta da operação e do simulador
-(cenário de teste: preço −10%, custo +5%, despesas −5%, IR de 34% sobre a diferença). Compare com o resultado de powerbi/conferencia.dax.
+(cenário de teste: preço −10%, custo +5%, despesas −5%, IR de 34% sobre a diferença). Compare com o resultado de projetos/powerbi/conferencia.dax.
 
-Uso (a partir de agro-dre-cvm/):
-    uv run scripts/gerar_conferencia.py
+Uso (a partir da raiz do repositório):
+    uv run projetos/python/scripts/gerar_conferencia.py
 """
 
 from pathlib import Path
 
 import pandas as pd
 
-SAIDAS = Path(__file__).resolve().parents[1] / "saidas"
+SAIDAS = Path(__file__).resolve().parents[3] / "saidas"
 DATA_REF = pd.Timestamp("2025-12-31")
 CENARIO = {"preco": -0.10, "custo": 0.05, "despesas": -0.05}
 ALIQUOTA_IR = 0.34

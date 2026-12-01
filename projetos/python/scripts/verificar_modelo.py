@@ -7,8 +7,8 @@
 Não substitui abrir no Power BI Desktop (não valida a semântica do DAX), mas pega nomes errados,
 colunas que não existem no Parquet e parênteses abertos.
 
-Uso (a partir de agro-dre-cvm/):
-    uv run scripts/verificar_modelo.py
+Uso (a partir da raiz do repositório):
+    uv run projetos/python/scripts/verificar_modelo.py
 """
 
 import re
@@ -17,8 +17,8 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-RAIZ = Path(__file__).resolve().parents[1]
-DEFINICAO = RAIZ / "powerbi" / "AgroDRE_reorganizado" / "AgroDRE.SemanticModel" / "definition"
+RAIZ = Path(__file__).resolve().parents[3]
+DEFINICAO = RAIZ / "projetos" / "powerbi" / "AgroDRE.SemanticModel" / "definition"
 SAIDAS = RAIZ / "saidas"
 
 NOME = r"'(?:[^']|'')+'|[^\s'=:]+"

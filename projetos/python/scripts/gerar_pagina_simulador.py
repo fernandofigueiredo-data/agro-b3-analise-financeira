@@ -3,8 +3,8 @@
 Segue o mesmo formato das páginas montadas com o pbix-mcp, sem passar pelo save dele (que reescreve o
 modelo TMDL). Rodar de novo sobrescreve a página.
 
-Uso (a partir de agro-dre-cvm/):
-    python3 scripts/gerar_pagina_simulador.py powerbi/AgroDRE_reorganizado
+Uso (a partir da raiz do repositório):
+    python3 projetos/python/scripts/gerar_pagina_simulador.py projetos/powerbi
 """
 import json, sys
 from pathlib import Path

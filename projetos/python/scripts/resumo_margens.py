@@ -13,15 +13,15 @@ margem líquida = bruta da operação + valor justo + venda de fazenda + despesa
 Também grava saidas/folga_preco.csv: quanto o preço pode cair até o EBIT zerar (a mesma conta do
 simulador do painel, sem mudar custo e despesas).
 
-Uso (a partir de agro-dre-cvm/):
-    uv run scripts/resumo_margens.py
+Uso (a partir da raiz do repositório):
+    uv run projetos/python/scripts/resumo_margens.py
 """
 
 from pathlib import Path
 
 import pandas as pd
 
-SAIDAS = Path(__file__).resolve().parents[1] / "saidas"
+SAIDAS = Path(__file__).resolve().parents[3] / "saidas"
 INICIO, FIM = pd.Timestamp("2022-12-31"), pd.Timestamp("2025-12-31")
 LINHAS = {"margem_bruta": "3.03", "despesas": "3.04", "financeiro": "3.06", "ir": "3.08", "margem_liquida": "3.11"}
 COMPONENTES = ["margem_bruta_operacao", "valor_justo", "venda_fazenda", "despesas", "financeiro", "ir",
